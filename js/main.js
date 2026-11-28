@@ -259,6 +259,13 @@
     });
     document.querySelectorAll('[data-inquiry-count]').forEach((counter) => {
       counter.textContent = String(state.items.length);
+      const headerAction = counter.closest('.header-contact[data-open-inquiry]');
+      if (headerAction) {
+        counter.hidden = state.items.length === 0;
+        headerAction.setAttribute('aria-label', state.items.length
+          ? `Hablemos, ${state.items.length} ${state.items.length === 1 ? 'servicio' : 'servicios'} en tu consulta`
+          : 'Hablemos, preparar una consulta');
+      }
     });
     const summary = document.querySelector('#inquiry-bar-summary');
     if (summary) {

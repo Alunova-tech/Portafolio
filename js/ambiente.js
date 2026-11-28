@@ -1,6 +1,6 @@
 (() => {
   const heroRegion = document.querySelector('#hero');
-  if (heroRegion) {
+  if (heroRegion && heroRegion.dataset.heroDesign !== 'light') {
     const canvas = document.createElement('div');
     canvas.className = 'hero-canvas';
     canvas.setAttribute('aria-hidden', 'true');
@@ -28,7 +28,6 @@
   }
 
   const hero = document.querySelector('.hero-stage[data-brand-surface="hero"]');
-  if (!hero) return;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pointerMotion = window.matchMedia('(min-width: 960px) and (hover: hover) and (pointer: fine)');
   let userPaused = false;
@@ -54,18 +53,20 @@
     heroRegion.style.setProperty('--hero-scene-x', `${(pointerPosition.x * 7).toFixed(2)}px`);
     heroRegion.style.setProperty('--hero-scene-y', `${(pointerPosition.y * 5).toFixed(2)}px`);
   };
-  heroRegion?.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse' || !canUsePointerMotion() || userPaused || !heroVisible) return;
-    const rect = heroRegion.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    pointerPosition = {
-      x: Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - .5) * 2)),
-      y: Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - .5) * 2)),
-    };
-    if (!parallaxFrame) parallaxFrame = requestAnimationFrame(paintParallax);
-  }, {passive: true});
-  heroRegion?.addEventListener('pointerleave', resetParallax);
-  heroRegion?.addEventListener('pointercancel', resetParallax);
+  if (hero) {
+    heroRegion?.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse' || !canUsePointerMotion() || userPaused || !heroVisible) return;
+      const rect = heroRegion.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      pointerPosition = {
+        x: Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - .5) * 2)),
+        y: Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - .5) * 2)),
+      };
+      if (!parallaxFrame) parallaxFrame = requestAnimationFrame(paintParallax);
+    }, {passive: true});
+    heroRegion?.addEventListener('pointerleave', resetParallax);
+    heroRegion?.addEventListener('pointercancel', resetParallax);
+  }
 
   const cover = document.querySelector('.catalog-cover');
   let coverFrame = 0;
@@ -107,6 +108,8 @@
       .observe(document.body, {subtree: true, attributes: true, attributeFilter: ['open']});
   }
 
+  // Brochure motion remains available even when the legacy hero is absent.
+  if (!hero) return;
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'scene-motion';

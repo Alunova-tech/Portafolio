@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#140d21">
+  <meta name="theme-color" content="#f5effc">
   <title>ALUNOVA | Tecnología, diseño y experiencias</title>
   <meta name="description" content="Alquiler de televisores 4K, tótems táctiles y laptops. Video walls, juegos interactivos, stands y venta de equipos en Bolivia.">
   <link rel="icon" href="img/logo.png" type="image/png">
   <link rel="preload" href="img/fonts/sora-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="img/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero/equipos-hero-transparente.png" as="image" fetchpriority="high">
   <link rel="stylesheet" href="css/redesign.css?v=consulta-2026">
   <link rel="stylesheet" href="css/consultas.css?v=consulta-2026">
   <link rel="stylesheet" href="css/proyectos.css?v=portfolio-2026">
@@ -23,15 +24,18 @@
   <link rel="stylesheet" href="css/conexiones.css?v=interacciones-2026">
   <link rel="stylesheet" href="css/lightbox.css?v=interacciones-2026">
   <link rel="stylesheet" href="css/escaparate.css?v=scroll-escenas-20261124">
+  <link rel="stylesheet" href="css/vendor/animate.min.css?v=4.1.1">
+  <link rel="stylesheet" href="css/hero-alunova.css?v=hero-claro-20261128">
   <script src="js/mobile-menu.js?v=2" defer></script>
   <script src="js/clientes-carousel.js" defer></script>
-  <script src="js/main.js?v=consulta-adaptativa-2026" defer></script>
+  <script src="js/main.js?v=hero-claro-20261128" defer></script>
   <script src="js/proyectos.js?v=interacciones-2026" defer></script>
   <script src="js/experiencia.js?v=scroll-escenas-20261124" defer></script>
   <script src="js/catalogo.js?v=editorial-2026" defer></script>
-  <script src="js/ambiente.js?v=interacciones-2026" defer></script>
+  <script src="js/ambiente.js?v=hero-claro-20261128" defer></script>
   <script src="js/tarjetas-movil.js?v=cartas-2026" defer></script>
   <script src="js/lightbox.js?v=interacciones-2026" defer></script>
+  <script src="js/hero-motion.js?v=hero-claro-20261128" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -44,58 +48,44 @@
       </a>
       <nav id="menu-principal" class="site-nav" aria-label="Navegación principal">
         <ul class="nav-list">
-          <li><a href="#servicios">Soluciones</a></li>
+          <li><a href="#servicios">Servicios</a></li>
           <li><a href="#portafolio">Proyectos</a></li>
-          <li><a href="#contacto">Contacto</a></li>
           <li><a href="#brochure">Catálogo</a></li>
         </ul>
       </nav>
-      <a class="button button-primary header-contact" href="#contacto" data-open-inquiry>Consulta <span class="inquiry-count" data-inquiry-count>0</span></a>
+      <a class="button button-primary header-contact" href="#contacto" data-open-inquiry>Hablemos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg><span class="inquiry-count" data-inquiry-count aria-hidden="true" hidden>0</span></a>
       <button class="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
-        <span></span><span></span>
+        <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
   <main id="contenido" tabindex="-1">
-    <section class="hero" id="hero" aria-labelledby="inicio-titulo">
+    <section class="hero" id="hero" data-hero-design="light" aria-labelledby="inicio-titulo">
+      <div class="hero-corner-accent" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy" id="nosotros">
-          <p class="eyebrow">La Paz · Tecnología y experiencias</p>
-          <h1 id="inicio-titulo">Tu marca.<br><em>En grande.</em></h1>
-          <p class="lead">Pantallas, tótems y laptops. Aplicaciones interactivas y stands para conectar tu marca con las personas.</p>
-          <div class="actions">
-            <a class="button button-lime" href="#contacto" data-open-inquiry>Preparar consulta</a>
-            <a class="button button-outline" href="#portafolio">Explorar proyectos</a>
+          <h1 id="inicio-titulo" aria-label="Tu marca. En grande."><span class="hero-title-line" aria-hidden="true"><span>Tu marca.</span></span><span class="hero-title-line hero-title-accent" aria-hidden="true"><span>En grande.</span></span></h1>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#contacto" data-open-inquiry><span>Preparar consulta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="button button-outline" href="#portafolio"><span>Ver proyectos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
           </div>
-          <p class="hero-consult-hint">Elige servicios y cuéntanos para cuándo y dónde.</p>
         </div>
-        <div class="hero-showcase" aria-label="Explora equipos y experiencias de ALUNOVA">
-        <div class="hero-stage">
-          <span class="stage-orbit" aria-hidden="true"></span>
-          <span class="stage-word" aria-hidden="true">ALUNOVA</span>
-          <figure class="hero-media">
-            <img src="img/hero/equipos-alunova.webp" alt="Un tótem táctil y una pantalla LED vertical encendidos con el logo de ALUNOVA" width="900" height="1600" fetchpriority="high">
+        <div class="hero-visual">
+          <div class="hero-orbit hero-orbit-violet" aria-hidden="true"></div>
+          <div class="hero-orbit hero-orbit-orange" aria-hidden="true"></div>
+          <div class="hero-equipment-ground" aria-hidden="true"></div>
+          <figure class="hero-equipment">
+            <img src="img/hero/equipos-hero-transparente.png" alt="Tótem táctil negro y pantalla LED vertical de ALUNOVA" width="1254" height="1254" fetchpriority="high" decoding="async">
+            <span class="hero-equipment-glint" aria-hidden="true"></span>
           </figure>
-          <p class="stage-caption">Pantalla LED + tótem táctil <span>Equipos ALUNOVA · Fotografía real</span></p>
-        </div>
-        <div class="hero-previews">
-          <a class="hero-preview hero-preview-map" href="#mallasa">
-            <div class="hero-preview-image"><img src="img/aplicaciones/mallasa-mapa.webp" alt="Captura del mapa interactivo de Mallasa" width="576" height="1024" decoding="async"></div>
-            <span class="hero-preview-copy"><small>Mapas interactivos</small><strong>Explora Mallasa</strong></span>
-          </a>
-          <a class="hero-preview hero-preview-play" href="#alunova-play">
-            <div class="hero-preview-image"><img src="img/aplicaciones/alunova-play.webp" alt="Visualización conceptual de ALUNOVA Play en un tótem" width="960" height="768" decoding="async"><span class="hero-preview-material">Concepto</span></div>
-            <span class="hero-preview-copy"><small>Juegos · Concepto</small><strong>Conoce ALUNOVA Play</strong></span>
-          </a>
-        </div>
         </div>
       </div>
       <nav class="hero-solutions" aria-label="Explorar soluciones de ALUNOVA">
         <div class="container">
-          <a href="#servicios" data-filter-link="alquilar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Alquilar equipos<small>Pantallas, tótems y laptops</small></span></a>
-          <a href="#servicios" data-filter-link="crear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7m-3.5-3.5v7"/></svg><span>Crear una experiencia<small>Apps, juegos y stands</small></span></a>
-          <a href="#servicios" data-filter-link="comprar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><span>Comprar equipos<small>Tecnología para tu empresa</small></span></a>
+          <a href="#servicios" data-filter-link="alquilar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Alquilar equipos</span></a>
+          <a href="#servicios" data-filter-link="crear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Crear una experiencia</span></a>
+          <a href="#servicios" data-filter-link="comprar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><span>Comprar equipos</span></a>
         </div>
       </nav>
     </section>
