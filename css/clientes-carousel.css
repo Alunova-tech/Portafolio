@@ -1,0 +1,38 @@
+/* Native scrolling keeps the logo loop available to touch and keyboard. */
+#clientes .clientes-track {
+  gap: 1rem;
+  padding-block: .25rem;
+  scroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#clientes .clientes-track.is-looping {
+  scroll-snap-type: none;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+#logos-clientes > .logo-slot {
+  flex: 0 0 calc((100% - 1rem) / 2);
+  min-width: 0;
+  min-height: 5.7rem;
+  padding: .5rem;
+  border: 0;
+  background: transparent;
+}
+#logos-clientes.is-looping > .logo-slot { scroll-snap-align: none; }
+#logos-clientes > .logo-slot img {
+  width: 8rem;
+  max-width: 100%;
+  height: 3.3rem;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+#clientes .carousel-controls { display: none; }
+@media (min-width: 600px) {
+  #logos-clientes > .logo-slot { flex-basis: calc((100% - 2rem) / 3); }
+}
+@media (min-width: 960px) {
+  #logos-clientes > .logo-slot { flex-basis: calc((100% - 3rem) / 4); min-height: 6.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #clientes .carousel-controls:not([hidden]) { display: flex; }
+}
