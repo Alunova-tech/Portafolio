@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5effc">
-  <title>ALUNOVA | Tecnología, diseño y experiencias</title>
-  <meta name="description" content="Alquiler de televisores 4K, tótems táctiles y laptops. Video walls, juegos interactivos, stands y venta de equipos en Bolivia.">
+  <meta name="theme-color" content="#fbfaff">
+  <title>ALUNOVA | Alquiler de equipos y aplicaciones para eventos en Bolivia</title>
+  <meta name="description" content="Alquila pantallas 4K, tótems touch y laptops para tu evento. En ALUNOVA también desarrollamos juegos y aplicaciones a medida, montamos stands y vendemos equipos en Bolivia.">
   <link rel="icon" href="img/logo.png" type="image/png">
   <link rel="preload" href="img/fonts/sora-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="img/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/fonts/exo-2-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="img/hero/equipos-hero-transparente.png" as="image" fetchpriority="high">
   <link rel="stylesheet" href="css/redesign.css?v=consulta-2026">
   <link rel="stylesheet" href="css/consultas.css?v=consulta-2026">
@@ -19,24 +19,29 @@
   <link rel="stylesheet" href="css/landing.css?v=sora-dm-2026">
   <link rel="stylesheet" href="css/casos.css?v=casos-unificados-2026">
   <link rel="stylesheet" href="css/ambiente.css?v=interacciones-2026">
-  <link rel="stylesheet" href="css/tarjetas-movil.css?v=cartas-2026">
-  <link rel="stylesheet" href="css/galerias.css?v=interacciones-2026">
+  <link rel="stylesheet" href="css/tarjetas-movil.css?v=escenas-4">
+  <link rel="stylesheet" href="css/galerias.css?v=estudio-3">
   <link rel="stylesheet" href="css/conexiones.css?v=interacciones-2026">
-  <link rel="stylesheet" href="css/lightbox.css?v=interacciones-2026">
+  <link rel="stylesheet" href="css/lightbox.css?v=estudio-6">
   <link rel="stylesheet" href="css/escaparate.css?v=scroll-escenas-20261124">
   <link rel="stylesheet" href="css/vendor/animate.min.css?v=4.1.1">
   <link rel="stylesheet" href="css/hero-alunova.css?v=hero-claro-20261128">
-  <link rel="stylesheet" href="css/clientes-carousel.css?v=logos-continuos-20261128">
-  <script src="js/mobile-menu.js?v=2" defer></script>
-  <script src="js/clientes-carousel.js?v=logos-continuos-20261128" defer></script>
-  <script src="js/main.js?v=hero-claro-20261128" defer></script>
-  <script src="js/proyectos.js?v=interacciones-2026" defer></script>
-  <script src="js/experiencia.js?v=scroll-escenas-20261124" defer></script>
+  <link rel="stylesheet" href="css/clientes-carousel.css?v=estudio-6">
+  <link rel="stylesheet" href="css/servicios-ux.css?v=20261214">
+  <link rel="stylesheet" href="css/estudio.css?v=8">
+  <link rel="stylesheet" href="css/estudio-proyectos.css?v=7">
+  <link rel="stylesheet" href="css/estudio-dialogos.css?v=4">
+  <script src="js/mobile-menu.js?v=3" defer></script>
+  <script src="js/clientes-carousel.js?v=estudio-6" defer></script>
+  <script src="js/main.js?v=estudio-8" defer></script>
+  <script src="js/proyectos.js?v=estudio-6" defer></script>
   <script src="js/catalogo.js?v=editorial-2026" defer></script>
   <script src="js/ambiente.js?v=hero-claro-20261128" defer></script>
-  <script src="js/tarjetas-movil.js?v=cartas-2026" defer></script>
-  <script src="js/lightbox.js?v=interacciones-2026" defer></script>
-  <script src="js/hero-motion.js?v=hero-claro-20261128" defer></script>
+  <script src="js/tarjetas-movil.js?v=escenas-4" defer></script>
+  <script src="js/experiencia.js?v=estudio-6" defer></script>
+  <script src="js/lightbox.js?v=estudio-7" defer></script>
+  <script src="js/hero-motion.js?v=estudio-6" defer></script>
+  <script type="module" src="js/totem-viewer.js?v=20261210"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -52,41 +57,66 @@
           <li><a href="#servicios">Servicios</a></li>
           <li><a href="#portafolio">Proyectos</a></li>
           <li><a href="#brochure">Catálogo</a></li>
+          <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
-      <a class="button button-primary header-contact" href="#contacto" data-open-inquiry>Hablemos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg><span class="inquiry-count" data-inquiry-count aria-hidden="true" hidden>0</span></a>
+      <a class="button button-primary header-contact" href="#contacto" data-open-inquiry aria-haspopup="dialog"><span data-inquiry-label>Hablemos</span><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#arrow-up-right"/></svg><span class="inquiry-count" data-inquiry-count aria-hidden="true" hidden>0</span></a>
       <button class="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
-        <span></span><span></span><span></span>
+        <svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#menu"/></svg>
+        <svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#close"/></svg>
       </button>
     </div>
   </header>
 
   <main id="contenido" tabindex="-1">
     <section class="hero" id="hero" data-hero-design="light" aria-labelledby="inicio-titulo">
-      <div class="hero-corner-accent" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy" id="nosotros">
           <h1 id="inicio-titulo" aria-label="Tu marca. En grande."><span class="hero-title-line" aria-hidden="true"><span>Tu marca.</span></span><span class="hero-title-line hero-title-accent" aria-hidden="true"><span>En grande.</span></span></h1>
+          <p class="hero-lead">Alquilamos pantallas, tótems y laptops. Creamos juegos y aplicaciones a medida para tu evento.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#contacto" data-open-inquiry><span>Preparar consulta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            <a class="button button-outline" href="#portafolio"><span>Ver proyectos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+            <a class="button button-primary" href="#contacto" data-open-inquiry><span>Pedir cotización</span><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#arrow-right"/></svg></a>
+            <a class="button button-outline" href="#portafolio"><span>Ver proyectos</span><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#arrow-up-right"/></svg></a>
           </div>
         </div>
         <div class="hero-visual">
-          <div class="hero-orbit hero-orbit-violet" aria-hidden="true"></div>
-          <div class="hero-orbit hero-orbit-orange" aria-hidden="true"></div>
+          <div class="hero-grid-light" aria-hidden="true"></div>
+          <div class="hero-field" aria-hidden="true">
+            <svg class="hero-emblem" viewBox="0 0 600 500" fill="none" focusable="false" aria-hidden="true">
+              <defs>
+                <linearGradient id="lunar-light" x1="178" y1="18" x2="390" y2="465" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#5325e1"/>
+                  <stop offset=".37" stop-color="#8331db"/>
+                  <stop offset=".72" stop-color="#f23a94"/>
+                  <stop offset="1" stop-color="#ff8f37"/>
+                </linearGradient>
+                <linearGradient id="lunar-star" x1="0" y1="0" x2=".55" y2="1">
+                  <stop stop-color="#4716ad"/><stop offset=".6" stop-color="#be1884"/><stop offset="1" stop-color="#ff6c30"/>
+                </linearGradient>
+              </defs>
+              <g class="hero-orbital-dial" stroke="#7446c9">
+                <circle cx="304" cy="244" r="236" stroke-dasharray="1 8" stroke-width="3" opacity=".32"/>
+                <circle cx="304" cy="244" r="245" stroke-dasharray="122 121 2 9 2 9 2 503" opacity=".5"/>
+              </g>
+              <path d="M351 33C173 52 139 320 322 382C412 412 493 367 520 303C489 427 353 486 233 441C120 398 65 276 108 165C145 70 246 13 351 33Z" fill="url(#lunar-light)"/>
+              <path d="M350 33C145 47 103 330 303 400C400 434 497 368 520 303" stroke="white" stroke-width="1.5" opacity=".62"/>
+              <path d="M350 33C102 45 55 357 283 417C387 445 482 390 520 303" stroke="white" stroke-dasharray="3 6" opacity=".6"/>
+              <path class="hero-orbital-star" d="M534 56l7 20 21 1-17 13 6 20-17-12-17 12 6-20-17-13 21-1Z" fill="url(#lunar-star)"/>
+            </svg>
+            <span class="signal-ring signal-primary"></span>
+            <span class="signal-ring signal-secondary"></span>
+          </div>
           <div class="hero-equipment-ground" aria-hidden="true"></div>
           <figure class="hero-equipment">
             <img src="img/hero/equipos-hero-transparente.png" alt="Tótem táctil negro y pantalla LED vertical de ALUNOVA" width="1254" height="1254" fetchpriority="high" decoding="async">
-            <span class="hero-equipment-glint" aria-hidden="true"></span>
           </figure>
         </div>
       </div>
       <nav class="hero-solutions" aria-label="Explorar soluciones de ALUNOVA">
         <div class="container">
-          <a href="#servicios" data-filter-link="alquilar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Alquilar equipos</span></a>
-          <a href="#servicios" data-filter-link="crear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Crear una experiencia</span></a>
-          <a href="#servicios" data-filter-link="comprar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><span>Comprar equipos</span></a>
+          <a href="#servicios" data-filter-link="alquilar"><span class="route-icon"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#screens"/></svg></span><span>Alquilar equipos</span></a>
+          <a href="#servicios" data-filter-link="crear"><span class="route-icon"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#interactive"/></svg></span><span>Crear una experiencia</span></a>
+          <a href="#servicios" data-filter-link="comprar"><span class="route-icon"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#shopping"/></svg></span><span>Comprar equipos</span></a>
         </div>
       </nav>
     </section>
@@ -94,164 +124,155 @@
     <section class="section clients-compact" id="clientes" aria-labelledby="clientes-titulo">
       <div class="container">
         <div class="section-heading">
-          <h2 id="clientes-titulo">Marcas e instituciones con las que trabajamos</h2>
+          <h2 id="clientes-titulo">Han confiado en ALUNOVA</h2>
         </div>
         <ul class="clientes-track" id="logos-clientes" aria-label="Carrusel de clientes de ALUNOVA" tabindex="0">
           <li class="logo-slot">
-            <img src="img/clientes/ted-la-paz.png" alt="" width="600" height="428" loading="lazy">
-            <span>Tribunal Electoral Departamental de La Paz</span>
+            <img src="img/clientes/ted-la-paz.png" alt="Tribunal Electoral Departamental de La Paz" width="600" height="428" loading="lazy">
           </li>
           <li class="logo-slot">
-            <img src="img/clientes/oep.png" alt="" width="200" height="200" loading="lazy">
-            <span>Órgano Electoral Plurinacional</span>
+            <img class="logo-oep" src="img/clientes/oep.png" alt="Órgano Electoral Plurinacional" width="200" height="200" loading="lazy">
           </li>
           <li class="logo-slot">
-            <img src="img/clientes/entel.png" alt="" width="1501" height="461" loading="lazy">
-            <span>Entel</span>
+            <img class="logo-entel" src="img/clientes/entel.png" alt="Entel" width="1501" height="461" loading="lazy">
           </li>
           <li class="logo-slot">
-            <img src="img/clientes/gamlp.png" alt="" width="121" height="121" loading="lazy">
-            <span>Gobierno Autónomo Municipal de La Paz</span>
+            <img src="img/clientes/gamlp.png" alt="Gobierno Autónomo Municipal de La Paz" width="121" height="121" loading="lazy">
           </li>
         </ul>
         <div class="carousel-controls" role="group" aria-label="Controles del carrusel de clientes" hidden>
-          <button class="carousel-button" type="button" data-clientes-prev aria-controls="logos-clientes" aria-label="Ver cliente anterior">‹</button>
+          <button class="carousel-button" type="button" data-clientes-prev aria-controls="logos-clientes" aria-label="Ver cliente anterior"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#chevron-left"/></svg></button>
           <span class="carousel-position" aria-live="polite"></span>
-          <button class="carousel-button" type="button" data-clientes-next aria-controls="logos-clientes" aria-label="Ver siguiente cliente">›</button>
+          <button class="carousel-button" type="button" data-clientes-next aria-controls="logos-clientes" aria-label="Ver siguiente cliente"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#chevron-right"/></svg></button>
         </div>
       </div>
     </section>
 
     <section class="section" id="servicios" aria-labelledby="servicios-titulo">
       <div class="container">
-        <div class="section-heading solutions-heading">
-          <div>
-            <p class="eyebrow">Qué hacemos</p>
-            <h2 id="servicios-titulo">Equipos, diseño<br>y tecnología.</h2>
+        <div class="service-browser">
+          <div class="section-heading solutions-heading">
+            <h2 id="servicios-titulo">Servicios</h2>
           </div>
-          <div class="solutions-intro">
-            <p>Encuentra lo que necesitas. Combina equipos, diseño y tecnología en una misma consulta.</p>
+          <div class="service-filters" role="group" aria-label="Filtrar servicios">
+            <button type="button" class="filter-button" data-filter="alquilar" aria-pressed="true" aria-controls="service-grid"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#screens"/></svg><span>Alquiler</span></button>
+            <button type="button" class="filter-button" data-filter="crear" aria-pressed="false" aria-controls="service-grid"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#interactive"/></svg><span>Experiencias</span></button>
+            <button type="button" class="filter-button" data-filter="comprar" aria-pressed="false" aria-controls="service-grid"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#shopping"/></svg><span>Venta</span></button>
+            <button type="button" class="filter-button" data-filter="todos" aria-pressed="false" aria-controls="service-grid"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#grid"/></svg><span>Ver todo</span></button>
+          </div>
+          <p class="sr-only" id="service-results" role="status" aria-live="polite">3 servicios de alquiler</p>
+          <div class="service-grid" id="service-grid">
+            <article class="service-card" id="pantallas" data-service-id="pantallas" data-category="alquilar" data-quantity="true">
+              <figure class="service-figure">
+                <img class="service-media" src="img/servicios/contexto/pantallas.webp" alt="Pantalla con pedestal en una sala de conferencias" width="1536" height="1024" loading="lazy" decoding="async">
+                <figcaption class="sr-only">Visualización de catálogo · Imagen generada con IA</figcaption>
+              </figure>
+              <div class="service-copy">
+                <h3>Pantallas y video walls</h3>
+                <p class="service-description">Pantallas 4K de 65″ con pedestal.</p>
+                <template class="service-details"><p class="service-detail-lead">Tu contenido, a la vista de todos.</p><dl class="service-specs"><div><dt>Qué ofrecemos</dt><dd>Televisores de 65 pulgadas 4K con pedestal y configuración de video walls.</dd></div><div><dt>Para qué sirve</dt><dd>Videos, presentaciones y contenidos en ferias, escenarios y actividades institucionales.</dd></div><div><dt>Para preparar tu propuesta</dt><dd>Indica cantidad, fechas, lugar y qué contenido mostrarás. Coordinamos conexiones, cableado, instalación y retiro en la cotización.</dd></div></dl><nav class="service-work-links service-work-links-detail" aria-label="Trabajo relacionado con pantallas"><a href="#montaje-oep" data-service-case-link>Ver montaje del OEP</a></nav></template>
+                <div class="service-actions">
+                  <button class="button button-outline" type="button" data-service-details="pantallas" aria-haspopup="dialog" aria-controls="service-dialog" aria-label="Ver detalles de Pantallas y video walls"><span><span class="details-verb">Ver </span>detalles</span></button>
+                  <button class="button button-primary" type="button" data-add-service="pantallas" aria-pressed="false">Añadir</button>
+                </div>
+              </div>
+            </article>
+            <article class="service-card" id="totems" data-service-id="totems" data-category="alquilar" data-quantity="true">
+              <figure class="service-figure">
+                <img class="service-media" src="img/servicios/contexto/totems.webp" alt="Dos tótems verticales en el ingreso a un evento" width="1536" height="1024" loading="lazy" decoding="async">
+                <figcaption class="sr-only">Visualización de catálogo · Imagen generada con IA</figcaption>
+                <button class="service-3d-link" type="button" data-open-totem-viewer aria-haspopup="dialog" aria-controls="totem-viewer" aria-label="Ver el tótem en 3D" hidden>
+                  <svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#box"/></svg>3D
+                </button>
+              </figure>
+              <div class="service-copy">
+                <h3>Tótems touch</h3>
+                <p class="service-description">Mapas, juegos y catálogos táctiles.</p>
+                <template class="service-details"><p class="service-detail-lead">Una pantalla que invita a acercarse.</p><dl class="service-specs"><div><dt>Qué ofrecemos</dt><dd>Tótems publicitarios y táctiles para videos, catálogos e interfaces con tu marca.</dd></div><div><dt>Para qué sirve</dt><dd>Mostrar información o permitir que tus visitantes exploren mapas, juegos y contenidos interactivos.</dd></div><div><dt>Para preparar tu propuesta</dt><dd>Cuéntanos cuántos equipos necesitas, las fechas, el lugar y si ya tienes el contenido o necesitas desarrollarlo.</dd></div></dl><nav class="service-work-links service-work-links-detail" aria-label="Proyectos para tótems"><a href="#mallasa" data-service-case-link>Mapa de Mallasa</a><a href="#biblioteca-cdd" data-service-case-link>Biblioteca CDD</a><a href="#alunova-play" data-service-case-link>ALUNOVA Play</a></nav></template>
+                <div class="service-actions">
+                  <button class="button button-outline" type="button" data-service-details="totems" aria-haspopup="dialog" aria-controls="service-dialog" aria-label="Ver detalles de Tótems touch"><span><span class="details-verb">Ver </span>detalles</span></button>
+                  <button class="button button-primary" type="button" data-add-service="totems" aria-pressed="false">Añadir</button>
+                </div>
+              </div>
+            </article>
+            <article class="service-card" id="laptops" data-service-id="laptops" data-category="alquilar" data-quantity="true">
+              <figure class="service-figure">
+                <img class="service-media" src="img/servicios/contexto/laptops.webp" alt="Laptop abierta en una mesa de registro" width="1536" height="1024" loading="lazy" decoding="async">
+                <figcaption class="sr-only">Visualización de catálogo · Imagen generada con IA</figcaption>
+              </figure>
+              <div class="service-copy">
+                <h3>Laptops para eventos</h3>
+                <p class="service-description">Para registros y capacitaciones.</p>
+                <template class="service-details"><p class="service-detail-lead">Puestos de trabajo para el tiempo que necesitas.</p><dl class="service-specs"><div><dt>Qué ofrecemos</dt><dd>Alquiler de laptops configuradas para tu actividad.</dd></div><div><dt>Para qué sirve</dt><dd>Capacitaciones, registros, eventos corporativos y trabajo temporal.</dd></div><div><dt>Para preparar tu propuesta</dt><dd>Indica cantidad, fechas, lugar y programas o tareas que utilizarás. Las características y el soporte se definen según tu necesidad.</dd></div></dl><nav class="service-work-links service-work-links-detail" aria-label="Trabajo relacionado con laptops"><a href="#montaje-oep" data-service-case-link>Ver montaje del OEP</a></nav></template>
+                <div class="service-actions">
+                  <button class="button button-outline" type="button" data-service-details="laptops" aria-haspopup="dialog" aria-controls="service-dialog" aria-label="Ver detalles de Laptops para eventos"><span><span class="details-verb">Ver </span>detalles</span></button>
+                  <button class="button button-primary" type="button" data-add-service="laptops" aria-pressed="false">Añadir</button>
+                </div>
+              </div>
+            </article>
+            <article class="service-card" id="interaccion" data-service-id="interaccion" data-category="crear" data-quantity="false">
+              <figure class="service-figure">
+                <img class="service-media" src="img/servicios/contexto/interaccion.webp" alt="Una persona activa una ruleta en una pantalla táctil" width="1536" height="1024" loading="lazy" decoding="async">
+                <figcaption class="sr-only">Visualización de catálogo · Imagen generada con IA</figcaption>
+              </figure>
+              <div class="service-copy">
+                <h3>Juegos y aplicaciones a medida</h3>
+                <p class="service-description">Ruletas, trivias y mapas con tu marca.</p>
+                <template class="service-details"><p class="service-detail-lead">Tu marca también se puede explorar y jugar.</p><dl class="service-specs"><div><dt>Qué podemos crear</dt><dd>Ruletas, trivias, mapas, bibliotecas digitales y formularios con tu identidad.</dd></div><div><dt>Dónde se usa</dt><dd>En un tótem táctil o navegador, según el proyecto. Puedes probar las demos de Mallasa, Biblioteca CDD y ALUNOVA Play.</dd></div><div><dt>Para preparar tu propuesta</dt><dd>Cuéntanos el objetivo, el público, la fecha y los contenidos disponibles. Indica si también necesitas alquilar el equipo.</dd></div></dl><nav class="service-work-links service-work-links-detail" aria-label="Explorar aplicaciones y juegos"><a href="#mallasa" data-service-case-link>Mapa de Mallasa</a><a href="#biblioteca-cdd" data-service-case-link>Biblioteca CDD</a><a href="#alunova-play" data-service-case-link>ALUNOVA Play</a></nav></template>
+                <div class="service-actions">
+                  <button class="button button-outline" type="button" data-service-details="interaccion" aria-haspopup="dialog" aria-controls="service-dialog" aria-label="Ver detalles de Juegos y aplicaciones a medida"><span><span class="details-verb">Ver </span>detalles</span></button>
+                  <button class="button button-primary" type="button" data-add-service="interaccion" aria-pressed="false">Añadir</button>
+                </div>
+              </div>
+            </article>
+            <article class="service-card" id="stands" data-service-id="stands" data-category="crear" data-quantity="false">
+              <figure class="service-figure">
+                <img class="service-media" src="img/servicios/contexto/stands.webp" alt="Propuesta de stand de ALUNOVA con mostrador y pantalla" width="1536" height="1024" loading="lazy" decoding="async">
+                <figcaption class="sr-only">Diseño conceptual · Imagen generada con IA</figcaption>
+              </figure>
+              <div class="service-copy">
+                <h3>Diseño y montaje de stands</h3>
+                <p class="service-description">Diseño 3D y montaje para ferias.</p>
+                <template class="service-details"><p class="service-detail-lead">Del diseño del espacio a la experiencia de tu marca.</p><dl class="service-specs"><div><dt>Qué ofrecemos</dt><dd>Diseño 3D y montaje de stands adaptados a tu espacio e identidad.</dd></div><div><dt>Qué podemos integrar</dt><dd>Pantallas, tótems y aplicaciones interactivas dentro de la propuesta del stand.</dd></div><div><dt>Para preparar tu propuesta</dt><dd>Comparte medidas, recinto, fechas y referencias. Definimos materiales, equipamiento y alcance antes del montaje.</dd></div></dl></template>
+                <div class="service-actions">
+                  <button class="button button-outline" type="button" data-service-details="stands" aria-haspopup="dialog" aria-controls="service-dialog" aria-label="Ver detalles de Diseño y montaje de stands"><span><span class="details-verb">Ver </span>detalles</span></button>
+                  <button class="button button-primary" type="button" data-add-service="stands" aria-pressed="false">Añadir</button>
+                </div>
+              </div>
+            </article>
+            <article class="service-card" id="venta" data-service-id="venta" data-category="comprar" data-quantity="true">
+              <figure class="service-figure">
+                <img class="service-media" src="img/servicios/contexto/venta.webp" alt="Monitor, laptop y celular sobre un mostrador" width="1536" height="1024" loading="lazy" decoding="async">
+                <figcaption class="sr-only">Visualización de catálogo · Imagen generada con IA</figcaption>
+              </figure>
+              <div class="service-copy">
+                <h3>Venta de equipos</h3>
+                <p class="service-description">Laptops, monitores y celulares para tu empresa.</p>
+                <template class="service-details"><p class="service-detail-lead">Equipamiento que responde a tu trabajo.</p><dl class="service-specs"><div><dt>Qué puedes solicitar</dt><dd>Laptops, monitores, celulares y equipos informáticos y audiovisuales para empresas e instituciones.</dd></div><div><dt>Cómo elegimos la opción</dt><dd>Revisamos el uso que le darás y las características que necesitas.</dd></div><div><dt>Para preparar tu propuesta</dt><dd>Indica tipo de equipo, cantidad, requisitos y lugar de entrega. Consulta modelos, disponibilidad y condiciones en tu cotización.</dd></div></dl></template>
+                <div class="service-actions">
+                  <button class="button button-outline" type="button" data-service-details="venta" aria-haspopup="dialog" aria-controls="service-dialog" aria-label="Ver detalles de Venta de equipos"><span><span class="details-verb">Ver </span>detalles</span></button>
+                  <button class="button button-primary" type="button" data-add-service="venta" aria-pressed="false">Añadir</button>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
-
-        <div class="service-filters" role="group" aria-label="Filtrar soluciones">
-          <button type="button" class="filter-button" data-filter="alquilar" aria-pressed="true">Alquilar equipos</button>
-          <button type="button" class="filter-button" data-filter="crear" aria-pressed="false">Crear una experiencia</button>
-          <button type="button" class="filter-button" data-filter="comprar" aria-pressed="false">Comprar equipos</button>
-          <button type="button" class="filter-button" data-filter="todos" aria-pressed="false">Ver todo</button>
-        </div>
-        <p class="service-results" id="service-results" role="status" aria-live="polite">3 soluciones de alquiler</p>
-        <div class="service-grid">
-          <article class="service-card" id="pantallas" data-service-id="pantallas" data-category="alquilar" data-quantity="true">
-            <img class="service-media" src="img/servicios/alquiler.webp" alt="Televisores y laptops instalados para una actividad del OEP" width="760" height="494" loading="lazy" decoding="async">
-            <div class="service-copy">
-              <h3>Pantallas y video walls</h3>
-              <p class="service-description">Televisores 4K con pedestal y video walls para ferias, escenarios y presentaciones.</p>
-              <nav class="service-work-links" aria-label="Trabajo relacionado con pantallas"><a href="#montaje-oep" data-service-case-link>Ver montaje del OEP</a></nav>
-              <template class="service-details"><p class="service-detail-lead">Tu contenido, a la vista de todos.</p><dl class="service-specs"><div><dt>Qué ofrecemos</dt><dd>Televisores de 65 pulgadas 4K con pedestal y configuración de video walls.</dd></div><div><dt>Para qué sirve</dt><dd>Videos, presentaciones y contenidos en ferias, escenarios y actividades institucionales.</dd></div><div><dt>Para preparar tu propuesta</dt><dd>Indica cantidad, fechas, lugar y qué contenido mostrarás. Coordinamos conexiones, cableado, instalación y retiro en la cotización.</dd></div></dl><nav class="service-work-links service-work-links-detail" aria-label="Trabajo relacionado con pantallas"><a href="#montaje-oep" data-service-case-link>Ver montaje del OEP</a></nav></template>
-
-              <div class="service-actions">
-                <button class="button button-outline" type="button" data-service-details="pantallas">Ver opciones</button>
-                <button class="button button-primary" type="button" data-add-service="pantallas" aria-pressed="false">Añadir a mi consulta</button>
-              </div>
-            </div>
-          </article>
-          <article class="service-card" id="totems" data-service-id="totems" data-category="alquilar" data-quantity="true">
-            <figure class="service-figure"><img class="service-media service-media-product" src="img/servicios/venta.webp" alt="Dos tótems táctiles con la identidad de ALUNOVA" width="760" height="513" loading="lazy" decoding="async"><figcaption>Imagen de catálogo</figcaption></figure>
-            <div class="service-copy">
-              <h3>Tótems publicitarios y táctiles</h3>
-              <p class="service-description">Pantallas para mostrar videos, catálogos o contenidos que tus visitantes puedan explorar.</p>
-              <template class="service-details"><p class="service-detail-lead">Una pantalla que invita a acercarse.</p><dl class="service-specs"><div><dt>Qué ofrecemos</dt><dd>Tótems publicitarios y táctiles para videos, catálogos e interfaces con tu marca.</dd></div><div><dt>Para qué sirve</dt><dd>Mostrar información o permitir que tus visitantes exploren mapas, juegos y contenidos interactivos.</dd></div><div><dt>Para preparar tu propuesta</dt><dd>Cuéntanos cuántos equipos necesitas, las fechas, el lugar y si ya tienes el contenido o necesitas desarrollarlo.</dd></div></dl></template>
-
-              <div class="service-actions">
-                <button class="button button-outline" type="button" data-service-details="totems">Ver opciones</button>
-                <button class="button button-primary" type="button" data-add-service="totems" aria-pressed="false">Añadir a mi consulta</button>
-              </div>
-            </div>
-          </article>
-          <article class="service-card" id="laptops" data-service-id="laptops" data-category="alquilar" data-quantity="true">
-            <figure class="service-figure"><img class="service-media service-media-laptop" src="img/servicios/laptops.webp" alt="Imagen de catálogo de una modelo sosteniendo una laptop" width="800" height="1071" loading="lazy" decoding="async"><figcaption>Imagen de catálogo</figcaption></figure>
-            <div class="service-copy">
-              <h3>Laptops para eventos</h3>
-              <p class="service-description">Equipos configurados para capacitaciones, registros y puestos de trabajo temporales.</p>
-              <nav class="service-work-links" aria-label="Trabajo relacionado con laptops"><a href="#montaje-oep" data-service-case-link>Ver montaje del OEP</a></nav>
-              <template class="service-details"><p class="service-detail-lead">Puestos de trabajo para el tiempo que necesitas.</p><dl class="service-specs"><div><dt>Qué ofrecemos</dt><dd>Alquiler de laptops configuradas para tu actividad.</dd></div><div><dt>Para qué sirve</dt><dd>Capacitaciones, registros, eventos corporativos y trabajo temporal.</dd></div><div><dt>Para preparar tu propuesta</dt><dd>Indica cantidad, fechas, lugar y programas o tareas que utilizarás. Las características y el soporte se definen según tu necesidad.</dd></div></dl><nav class="service-work-links service-work-links-detail" aria-label="Trabajo relacionado con laptops"><a href="#montaje-oep" data-service-case-link>Ver montaje del OEP</a></nav></template>
-
-              <div class="service-actions">
-                <button class="button button-outline" type="button" data-service-details="laptops">Ver opciones</button>
-                <button class="button button-primary" type="button" data-add-service="laptops" aria-pressed="false">Añadir a mi consulta</button>
-              </div>
-            </div>
-          </article>
-          <article class="service-card" id="interaccion" data-service-id="interaccion" data-category="crear" data-quantity="false">
-            <img class="service-media service-media-product" src="img/servicios/aplicaciones.webp" alt="Interfaces de Ruleta y Trivia de ALUNOVA para pantallas táctiles" width="760" height="428" loading="lazy" decoding="async">
-            <div class="service-copy">
-              <h3>Juegos y aplicaciones a medida</h3>
-              <p class="service-description">Ruletas, trivias, mapas y bibliotecas con la imagen de tu marca.</p>
-              <nav class="service-work-links" aria-label="Explorar aplicaciones y juegos"><a href="#mallasa" data-service-case-link aria-label="Explorar el mapa de Mallasa">Mallasa</a><a href="#biblioteca-cdd" data-service-case-link aria-label="Explorar Biblioteca CDD">Biblioteca CDD</a><a href="#alunova-play" data-service-case-link aria-label="Explorar los juegos de ALUNOVA Play">ALUNOVA Play</a></nav>
-              <template class="service-details"><p class="service-detail-lead">Tu marca también se puede explorar y jugar.</p><dl class="service-specs"><div><dt>Qué podemos crear</dt><dd>Ruletas, trivias, mapas, bibliotecas digitales y formularios con tu identidad.</dd></div><div><dt>Dónde se usa</dt><dd>En un tótem táctil o navegador, según el proyecto. Puedes probar las demos de Mallasa, Biblioteca CDD y ALUNOVA Play.</dd></div><div><dt>Para preparar tu propuesta</dt><dd>Cuéntanos el objetivo, el público, la fecha y los contenidos disponibles. Indica si también necesitas alquilar el equipo.</dd></div></dl><nav class="service-work-links service-work-links-detail" aria-label="Explorar aplicaciones y juegos"><a href="#mallasa" data-service-case-link>Mapa de Mallasa</a><a href="#biblioteca-cdd" data-service-case-link>Biblioteca CDD</a><a href="#alunova-play" data-service-case-link>ALUNOVA Play</a></nav></template>
-
-              <div class="service-actions">
-                <button class="button button-outline" type="button" data-service-details="interaccion">Ver opciones</button>
-                <button class="button button-primary" type="button" data-add-service="interaccion" aria-pressed="false">Añadir a mi consulta</button>
-              </div>
-            </div>
-          </article>
-          <article class="service-card" id="stands" data-service-id="stands" data-category="crear" data-quantity="false">
-            <figure class="service-figure">
-              <img class="service-media" src="img/servicios/stands.webp" alt="Visualización tridimensional de un stand con pantallas y mobiliario" width="900" height="1054" loading="lazy" decoding="async">
-              <figcaption>Diseño conceptual de stand</figcaption>
-            </figure>
-            <div class="service-copy">
-              <h3>Diseño y montaje de stands</h3>
-              <p class="service-description">Diseño 3D y montaje de espacios con pantallas y experiencias interactivas.</p>
-              <template class="service-details"><p class="service-detail-lead">Del diseño del espacio a la experiencia de tu marca.</p><dl class="service-specs"><div><dt>Qué ofrecemos</dt><dd>Diseño 3D y montaje de stands adaptados a tu espacio e identidad.</dd></div><div><dt>Qué podemos integrar</dt><dd>Pantallas, tótems y aplicaciones interactivas dentro de la propuesta del stand.</dd></div><div><dt>Para preparar tu propuesta</dt><dd>Comparte medidas, recinto, fechas y referencias. Definimos materiales, equipamiento y alcance antes del montaje.</dd></div></dl></template>
-
-              <div class="service-actions">
-                <button class="button button-outline" type="button" data-service-details="stands">Ver opciones</button>
-                <button class="button button-primary" type="button" data-add-service="stands" aria-pressed="false">Añadir a mi consulta</button>
-              </div>
-            </div>
-          </article>
-          <article class="service-card" id="venta" data-service-id="venta" data-category="comprar" data-quantity="true">
-            <img class="service-media" src="img/servicios/eventos.webp" alt="Pantallas sobre pedestales preparadas para un evento" width="760" height="570" loading="lazy" decoding="async">
-            <div class="service-copy">
-              <h3>Venta de equipos</h3>
-              <p class="service-description">Laptops, monitores, celulares y equipos audiovisuales para tu empresa.</p>
-              <template class="service-details"><p class="service-detail-lead">Equipamiento que responde a tu trabajo.</p><dl class="service-specs"><div><dt>Qué puedes solicitar</dt><dd>Laptops, monitores, celulares y equipos informáticos y audiovisuales para empresas e instituciones.</dd></div><div><dt>Cómo elegimos la opción</dt><dd>Revisamos el uso que le darás y las características que necesitas.</dd></div><div><dt>Para preparar tu propuesta</dt><dd>Indica tipo de equipo, cantidad, requisitos y lugar de entrega. Consulta modelos, disponibilidad y condiciones en tu cotización.</dd></div></dl></template>
-
-              <div class="service-actions">
-                <button class="button button-outline" type="button" data-service-details="venta">Ver opciones</button>
-                <button class="button button-primary" type="button" data-add-service="venta" aria-pressed="false">Añadir a mi consulta</button>
-              </div>
-            </div>
-          </article>
-        </div>
-
       </div>
     </section>
 
     <section class="section case-projects" id="portafolio" aria-labelledby="proyectos-titulo">
       <div class="container" id="aplicaciones">
-        <div class="project-orbit-scroll">
-        <div class="case-heading project-orbit">
-          <div class="project-orbit-copy">
-            <p class="eyebrow">Proyectos de ALUNOVA</p>
-            <h2 id="proyectos-titulo">Explora lo<br>que creamos.</h2>
-            <p>Equipos en acción. Ideas que puedes tocar. Conoce nuestro trabajo en espacios físicos y digitales.</p>
+        <div class="projects-header">
+          <div class="case-heading projects-intro">
+            <h2 id="proyectos-titulo">Proyectos</h2>
           </div>
-          <div class="project-orbit-item project-orbit-oep" aria-hidden="true"><img src="img/servicios/alquiler.webp" alt="" width="760" height="494" loading="lazy" decoding="async"></div>
-          <div class="project-orbit-item project-orbit-map" aria-hidden="true"><img src="img/aplicaciones/mallasa-mapa.webp" alt="" width="576" height="1024" loading="lazy" decoding="async"></div>
-          <div class="project-orbit-item project-orbit-equipment" aria-hidden="true"><img src="img/hero/equipos-alunova.webp" alt="" width="900" height="1600" loading="lazy" decoding="async"></div>
-          <div class="project-orbit-item project-orbit-trivia" aria-hidden="true"><img src="img/aplicaciones/mallasa-trivia.webp" alt="" width="480" height="854" loading="lazy" decoding="async"></div>
+          <nav class="case-index" aria-label="Ir a un proyecto">
+            <a href="#montaje-oep">Montaje audiovisual</a>
+            <a href="#mallasa">Mallasa</a>
+            <a href="#biblioteca-cdd">Biblioteca CDD</a>
+            <a href="#alunova-play">ALUNOVA Play</a>
+          </nav>
         </div>
-        </div>
-        <nav class="case-index" aria-label="Ir a un proyecto">
-          <a href="#montaje-oep">Montaje audiovisual</a>
-          <a href="#mallasa">Mallasa</a>
-          <a href="#biblioteca-cdd">Biblioteca CDD</a>
-          <a href="#alunova-play">ALUNOVA Play</a>
-        </nav>
 
         <article class="installation-case" id="montaje-oep" aria-labelledby="oep-titulo">
           <figure class="installation-photo">
@@ -259,10 +280,9 @@
             <figcaption>Montaje audiovisual · Fotografía real</figcaption>
           </figure>
           <div class="installation-copy">
-            <p class="eyebrow">Equipos en acción</p>
-            <h3 id="oep-titulo">Pantallas y laptops para una actividad del OEP.</h3>
-            <p>Integramos pantallas en pedestales y laptops para mostrar contenidos en el recinto.</p>
-            <ul class="installation-tags" aria-label="Equipamiento del montaje"><li>Pantallas</li><li>Pedestales</li><li>Laptops</li></ul>
+            <p class="eyebrow">Órgano Electoral Plurinacional</p>
+            <h3 id="oep-titulo">Montaje de pantallas y laptops</h3>
+            <p>El OEP necesitaba mostrar sus contenidos en la sala. Instalamos tres pantallas sobre pedestales y las conectamos a las laptops de la presentación.</p>
             <div class="case-actions installation-actions">
               <button class="button button-lime" type="button" data-project-request="Montaje audiovisual del OEP" data-project-services="pantallas,laptops">Quiero algo así</button>
               <a class="button button-outline" href="#pantallas" data-filter-link="alquilar">Ver equipos de alquiler</a>
@@ -287,20 +307,15 @@
               </figure>
             </div>
             <div class="case-gallery-controls" data-case-controls hidden>
-              <button type="button" data-case-previous aria-controls="mallasa-galeria" aria-label="Imagen anterior del proyecto Mallasa">Anterior</button>
+              <button type="button" data-case-previous aria-controls="mallasa-galeria" aria-label="Imagen anterior del proyecto Mallasa"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#chevron-left"/></svg></button>
               <span class="case-gallery-position" data-case-position role="status" aria-live="polite" aria-atomic="true">1 de 2</span>
-              <button type="button" data-case-next aria-controls="mallasa-galeria" aria-label="Imagen siguiente del proyecto Mallasa">Siguiente</button>
+              <button type="button" data-case-next aria-controls="mallasa-galeria" aria-label="Imagen siguiente del proyecto Mallasa"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#chevron-right"/></svg></button>
             </div>
           </div>
           <div class="case-copy">
             <p class="case-context">Subalcaldía de Mallasa · La Paz</p>
             <h3 id="mallasa-titulo">Mapa interactivo de Mallasa</h3>
-            <p class="case-intro">Un recorrido por Mallasa que empieza con un toque en el mapa.</p>
-            <dl class="case-details">
-              <div><dt>El proyecto</dt><dd>Una aplicación para tótem vertical con siete sectores ilustrados y una trivia sobre Mallasa.</dd></div>
-              <div><dt>Qué hicimos</dt><dd>Desarrollamos la interfaz táctil y conectamos el mapa con los contenidos y el juego de preguntas.</dd></div>
-              <div><dt>Qué puedes hacer</dt><dd>Elegir un sector, explorar el mapa y poner a prueba lo que sabes sobre los lugares y la naturaleza de Mallasa.</dd></div>
-            </dl>
+            <p class="case-intro">Para dar a conocer Mallasa, creamos un mapa táctil con siete sectores ilustrados. Toca un sector para explorar sus lugares y pon a prueba lo que sabes en la trivia.</p>
             <div class="case-actions">
               <a class="button button-primary" href="https://alunova-mallasa-interactivo.videoinsitucional.chatgpt.site/" target="_blank" rel="noopener noreferrer">Abrir demo de Mallasa</a>
               <button class="button button-outline" type="button" data-project-request="Mallasa · Mapa interactivo" data-project-services="interaccion">Quiero algo así</button>
@@ -312,6 +327,13 @@
           <article class="case-study" id="biblioteca-cdd" aria-labelledby="biblioteca-cdd-titulo">
             <figure class="case-identity">
               <div class="case-identity-image">
+                <svg class="audio-wave" viewBox="0 0 600 160" fill="none" stroke-linecap="round" aria-hidden="true" focusable="false">
+                  <defs>
+                    <path id="audio-profile" d="M2 72v16m10-25v34m10-20v6m10-35v64m10-49v34m10-74v114m10-87v60m10-36v12m10-32v52m10-29v6m10-50v94m10-66v38m10-76v114m10-100v86m10-67v48m10-112v148m10-100v52m10-63v74m10-43v12m10-27v42m10-77v112"/>
+                  </defs>
+                  <use href="#audio-profile"/>
+                  <use href="#audio-profile" transform="translate(600 0) scale(-1 1)"/>
+                </svg>
                 <img src="img/aplicaciones/biblioteca-cdd.png" alt="Identidad gráfica de CDD Bolivia" width="1280" height="1018" loading="lazy" decoding="async">
               </div>
               <figcaption>Identidad del proyecto · CDD Bolivia</figcaption>
@@ -319,11 +341,7 @@
             <div class="case-copy">
               <p class="case-context">Biblioteca de audio · Interfaz táctil</p>
               <h3 id="biblioteca-cdd-titulo">Biblioteca CDD</h3>
-              <p class="case-intro">Relatos que se descubren con una imagen y se escuchan al tocarla.</p>
-              <dl class="case-details">
-                <div><dt>Qué hicimos</dt><dd>Desarrollamos la biblioteca y el reproductor, integrando las ilustraciones y los audios del proyecto.</dd></div>
-                <div><dt>Qué puedes hacer</dt><dd>Elegir un relato, escucharlo y volver a la biblioteca para explorar otro, desde un tótem o un navegador.</dd></div>
-              </dl>
+              <p class="case-intro">Reunimos los relatos de CDD Bolivia en una biblioteca de audio para tótems y navegadores. Toca una ilustración para escuchar la historia y elige cuál escuchar después.</p>
               <div class="case-actions">
                 <a class="button button-primary" href="https://alunova-tech.github.io/BibliotecaCDD/" target="_blank" rel="noopener noreferrer">Abrir biblioteca</a>
                 <button class="button button-outline" type="button" data-project-request="Biblioteca CDD" data-project-services="interaccion">Quiero algo así</button>
@@ -348,19 +366,15 @@
                 </figure>
               </div>
               <div class="case-gallery-controls" data-case-controls hidden>
-                <button type="button" data-case-previous aria-controls="play-galeria" aria-label="Imagen anterior de ALUNOVA Play">Anterior</button>
+                <button type="button" data-case-previous aria-controls="play-galeria" aria-label="Imagen anterior de ALUNOVA Play"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#chevron-left"/></svg></button>
                 <span class="case-gallery-position" data-case-position role="status" aria-live="polite" aria-atomic="true">1 de 2</span>
-                <button type="button" data-case-next aria-controls="play-galeria" aria-label="Imagen siguiente de ALUNOVA Play">Siguiente</button>
+                <button type="button" data-case-next aria-controls="play-galeria" aria-label="Imagen siguiente de ALUNOVA Play"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#chevron-right"/></svg></button>
               </div>
             </div>
             <div class="case-copy">
               <p class="case-context">Juegos para eventos · Catálogo de ALUNOVA</p>
               <h3 id="alunova-play-titulo">ALUNOVA Play</h3>
-              <p class="case-intro">Veinte formas de participar, explorar y jugar con tu marca.</p>
-              <dl class="case-details">
-                <div><dt>Qué hicimos</dt><dd>Desarrollamos un catálogo de juegos con selección de experiencias, instrucciones e interfaces para pantallas táctiles.</dd></div>
-                <div><dt>Qué puedes hacer</dt><dd>Explorar el catálogo, elegir un juego y probar una partida antes de preparar tu propuesta.</dd></div>
-              </dl>
+              <p class="case-intro">Diseñamos veinte juegos para que los visitantes participen desde una pantalla táctil. Prueba una partida y elige el juego que mejor se adapte a tu evento.</p>
               <div class="case-actions">
                 <a class="button button-primary" href="apps/alunova-play/index.html">Probar ALUNOVA Play</a>
                 <button class="button button-outline" type="button" data-project-request="ALUNOVA Play" data-project-services="interaccion">Quiero algo así</button>
@@ -375,11 +389,11 @@
 
     <section class="section process" id="como-trabajamos" aria-labelledby="proceso-titulo">
       <div class="container process-layout">
-        <div class="process-heading"><p class="eyebrow">Cómo trabajamos</p><h2 id="proceso-titulo">Tu proyecto,<br>bien encaminado.</h2><p>Equipos, desarrollo o un montaje completo: definimos contigo lo que necesitas.</p></div>
+        <div class="process-heading"><h2 id="proceso-titulo">Cómo trabajamos</h2></div>
         <ol class="process-steps">
-          <li><span class="process-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h6"/></svg></span><div><h3>Cuéntanos tu necesidad</h3><p>Elige servicios, fechas y lugar. Añade referencias o explícanos tu idea.</p></div></li>
-          <li><span class="process-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6Z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg></span><div><h3>Definimos la propuesta</h3><p>Precisamos equipos, contenidos, costos y alcance en tu cotización.</p></div></li>
-          <li><span class="process-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 12 6 6L21 6"/></svg></span><div><h3>Preparamos la entrega</h3><p>Coordinamos la entrega de equipos o el desarrollo. La instalación, el soporte y el retiro se acuerdan cuando corresponden.</p></div></li>
+          <li><span class="process-mark" aria-hidden="true"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#chat"/></svg></span><div><h3>Cuéntanos tu idea</h3><p>Elige servicios, fechas y lugar. Si te gustó un proyecto, agrégalo como referencia.</p></div></li>
+          <li><span class="process-mark" aria-hidden="true"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#document"/></svg></span><div><h3>Definimos la propuesta</h3><p>Precisamos equipos, contenidos, costos y alcance en tu cotización.</p></div></li>
+          <li><span class="process-mark" aria-hidden="true"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#check"/></svg></span><div><h3>Preparamos la entrega</h3><p>Coordinamos la entrega de equipos o el desarrollo. La instalación, el soporte y el retiro se acuerdan cuando corresponden.</p></div></li>
         </ol>
       </div>
     </section>
@@ -391,17 +405,14 @@
           <button class="catalog-cover" type="button" data-open-catalog-reader aria-label="Hojear el catálogo audiovisual de ALUNOVA">
             <img src="img/catalogo/pagina-01.webp" alt="Portada original del catálogo audiovisual de ALUNOVA" width="1440" height="810" loading="lazy">
           </button>
-          <span class="catalog-art-caption">Una mirada a lo que hacemos</span>
         </div>
         <div class="catalog-editorial-copy">
-          <p class="eyebrow">ALUNOVA · Edición 2026</p>
-          <h2 id="brochure-titulo">Nuestro catálogo<br>audiovisual.</h2>
-          <p>Conoce nuestros equipos y las soluciones que podemos crear para tu marca.</p>
+          <h2 id="brochure-titulo">Catálogo audiovisual</h2>
+          <p>Explora nuestros equipos y experiencias en el catálogo 2026.</p>
           <div class="catalog-editorial-actions">
-            <button class="button button-lime" type="button" data-open-catalog-reader>Hojear catálogo</button>
-            <a class="catalog-download" href="docs/brochure-alunova-2026.pdf" download>Descargar PDF</a>
+            <button class="button button-lime" type="button" data-open-catalog-reader><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#document"/></svg> Hojear catálogo</button>
+            <a class="catalog-download" href="docs/brochure-alunova-2026.pdf" download><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#download"/></svg> Descargar PDF</a>
           </div>
-          <p class="catalog-edition-note">11 páginas para explorar ALUNOVA</p>
         </div>
       </div>
     </section>
@@ -409,17 +420,16 @@
     <section class="section contact" id="contacto" aria-labelledby="contacto-titulo">
       <div class="container contact-grid">
         <div class="contact-copy">
-          <p class="eyebrow">Hablemos de tu proyecto</p>
-          <h2 id="contacto-titulo">¿Qué necesitas<br>hacer realidad?</h2>
-          <p>Cuéntanos qué buscas, para cuándo y dónde. Prepara tu consulta y revisa el mensaje antes de abrir WhatsApp.</p>
+          <h2 id="contacto-titulo">Hablemos de tu proyecto.</h2>
+          <p>Prepara tu consulta y revisa el mensaje antes de compartirlo por WhatsApp o correo.</p>
           <div class="actions">
             <a class="button button-light" href="#servicios" data-open-inquiry>Preparar mi consulta</a>
           </div>
         </div>
         <div class="contact-channels">
-          <h3>También puedes escribirnos directamente</h3>
-          <a href="https://wa.me/59179532669" target="_blank" rel="noopener noreferrer">WhatsApp · +591 79532669</a>
-          <a href="mailto:alunova.ventas@outlook.com">alunova.ventas@outlook.com</a>
+          <h3>Contacto directo</h3>
+          <a href="https://wa.me/59179532669" target="_blank" rel="noopener noreferrer"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#chat"/></svg> <span>WhatsApp · +591 79532669</span></a>
+          <a href="mailto:alunova.ventas@outlook.com"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#mail"/></svg> <span>alunova.ventas@outlook.com</span></a>
           <p>ALUNOVA · La Paz, Bolivia</p>
         </div>
       </div>
@@ -432,7 +442,7 @@
         <img src="img/logo.png" width="32" height="32" alt="">
         <span>ALUNOVA</span>
       </a>
-      <span>La Paz, Bolivia</span>
+      <a class="back-to-start" href="#hero">Volver arriba <svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#arrow-right"/></svg></a>
     </div>
   </footer>
 
@@ -451,17 +461,17 @@
 
   <dialog id="catalog-reader" class="catalog-reader" aria-labelledby="catalog-reader-title">
     <header class="catalog-reader-header">
-      <div><p class="eyebrow">ALUNOVA</p><h2 id="catalog-reader-title">Catálogo audiovisual</h2></div>
-      <button class="catalog-reader-close" type="button" data-close-catalog-reader aria-label="Cerrar el catálogo">×</button>
+      <h2 id="catalog-reader-title">Catálogo audiovisual</h2>
+      <button class="catalog-reader-close" type="button" data-close-catalog-reader aria-label="Cerrar el catálogo"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#close"/></svg></button>
     </header>
     <div class="catalog-page-viewport" tabindex="0" aria-label="Página del catálogo. Usa las flechas del teclado para cambiar de página.">
       <img id="catalog-page-image" src="img/catalogo/pagina-01.webp" alt="Catálogo ALUNOVA, página 1 de 11" width="1440" height="810" draggable="false" loading="lazy">
     </div>
     <footer class="catalog-reader-footer">
       <div class="catalog-reader-pagination">
-        <button type="button" data-catalog-prev>Anterior</button>
+        <button type="button" data-catalog-prev aria-label="Página anterior" title="Página anterior"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#chevron-left"/></svg></button>
         <label class="catalog-page-picker"><span class="sr-only">Ir a página</span><select id="catalog-page-select" aria-label="Ir a página"><option value="1">Página 1</option></select></label>
-        <button type="button" data-catalog-next>Siguiente</button>
+        <button type="button" data-catalog-next aria-label="Página siguiente" title="Página siguiente"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#chevron-right"/></svg></button>
         <span class="catalog-reader-position" data-catalog-position role="status" aria-live="polite" aria-atomic="true">1 de 11</span>
       </div>
       <div class="catalog-reader-tools">
@@ -472,13 +482,37 @@
     </footer>
   </dialog>
 
+  <dialog class="totem-viewer" id="totem-viewer" aria-labelledby="totem-viewer-title" aria-describedby="totem-viewer-description">
+    <header class="totem-viewer-header">
+      <div>
+        <h2 id="totem-viewer-title">Tótem touch en 3D</h2>
+        <p id="totem-viewer-description">Modelo ilustrativo del equipo.</p>
+      </div>
+      <button class="totem-viewer-close" type="button" data-close-totem-viewer aria-label="Cerrar vista 3D"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#close"/></svg></button>
+    </header>
+    <div class="totem-viewer-stage">
+      <img class="totem-viewer-fallback" src="img/servicios/venta.webp" width="760" height="513" alt="Dos tótems touch ALUNOVA, imagen de catálogo" loading="lazy">
+      <div class="totem-viewer-canvas"></div>
+    </div>
+    <p class="totem-viewer-status" role="status"></p>
+    <div class="totem-viewer-controls" role="group" aria-label="Rotar el modelo" hidden>
+      <button type="button" data-totem-turn="-30" aria-label="Girar 30 grados a la izquierda">↶</button>
+      <button type="button" data-totem-reset><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#rotate"/></svg> Restablecer vista</button>
+      <button type="button" data-totem-turn="30" aria-label="Girar 30 grados a la derecha">↷</button>
+    </div>
+  </dialog>
+
   <dialog class="ux-dialog service-dialog" id="service-dialog" aria-labelledby="service-dialog-title">
     <header class="dialog-heading">
       <h2 id="service-dialog-title">Opciones del servicio</h2>
-      <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar opciones del servicio">×</button>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar opciones del servicio"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#close"/></svg></button>
     </header>
     <div class="service-dialog-content">
-      <img id="service-dialog-image" alt="" width="760" height="494">
+      <div class="service-visual-gallery">
+        <img id="service-dialog-image" alt="" width="1536" height="1024">
+        <p id="service-image-kind" aria-live="polite"></p>
+        <div id="service-thumbnails" role="group" aria-label="Imágenes del servicio"></div>
+      </div>
       <div id="service-dialog-body"></div>
     </div>
     <footer class="dialog-actions">
@@ -490,26 +524,23 @@
   <dialog class="ux-dialog inquiry-dialog" id="inquiry-dialog" aria-labelledby="inquiry-title" aria-describedby="inquiry-description">
     <header class="dialog-heading inquiry-heading">
       <div>
-        <p class="eyebrow">ALUNOVA · Tu próximo proyecto</p>
-        <h2 id="inquiry-title">Preparemos tu idea.</h2>
-        <p id="inquiry-description">Tus servicios, fechas y detalles en un solo lugar.</p>
+        <h2 id="inquiry-title">Tu consulta</h2>
+        <p id="inquiry-description">Revisa tus servicios y completa los datos del evento o proyecto.</p>
       </div>
-      <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar mi consulta">×</button>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar mi consulta"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#close"/></svg></button>
     </header>
     <form id="inquiry-form">
       <div class="inquiry-content">
         <section class="inquiry-selection" aria-labelledby="selection-title">
-          <div class="inquiry-selection-heading"><h3 id="selection-title">Tu selección</h3><span class="selection-count" data-inquiry-count>0</span><button class="selection-toggle" id="selection-toggle" type="button" aria-expanded="false" aria-controls="inquiry-selection-body" hidden>Ver servicios</button></div>
+          <div class="inquiry-selection-heading"><h3 id="selection-title">Servicios</h3><span class="selection-count" data-inquiry-count>0</span><button class="selection-toggle" id="selection-toggle" type="button" aria-label="Mostrar servicios seleccionados" aria-expanded="false" aria-controls="inquiry-selection-body" hidden><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#plus"/></svg><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#minus"/></svg></button></div>
           <div id="inquiry-selection-body">
-          <p class="selection-intro">Revisa tus servicios y ajusta las cantidades.</p>
           <ul id="inquiry-items" class="inquiry-items"></ul>
           <div class="inquiry-empty" id="inquiry-empty">
             <p>Todavía no has elegido servicios.</p>
-            <p>Puedes añadirlos o contarnos tu idea en los detalles.</p>
             <button class="button button-outline" type="button" data-browse-services>Elegir servicios</button>
           </div>
           <ul id="inquiry-references" class="inquiry-references" aria-label="Proyectos de referencia"></ul>
-          <button class="selection-add" type="button" data-browse-services>+ Añadir otros servicios</button>
+          <button class="selection-add" type="button" data-browse-services><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#plus"/></svg> Añadir servicios</button>
           </div>
         </section>
         <section class="inquiry-fields" aria-labelledby="details-title">
@@ -574,8 +605,8 @@
       <footer class="inquiry-send">
         <p>Revisas el mensaje en WhatsApp antes de enviarlo.</p>
         <div class="actions">
-          <button class="button button-primary" type="submit">Abrir WhatsApp</button>
-          <button class="inquiry-email-button" id="inquiry-email" type="button">Usar correo</button>
+          <button class="button button-primary" type="submit"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#chat"/></svg> Abrir WhatsApp</button>
+          <button class="inquiry-email-button" id="inquiry-email" type="button"><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#mail"/></svg> Usar correo</button>
         </div>
       </footer>
     </form>

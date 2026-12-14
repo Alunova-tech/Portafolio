@@ -7,32 +7,39 @@
 }
 #clientes .clientes-track.is-looping {
   scroll-snap-type: none;
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 #logos-clientes > .logo-slot {
-  flex: 0 0 calc((100% - 1rem) / 2);
+  flex: 0 0 calc((100% - 1.5rem) / 2.5);
   min-width: 0;
-  min-height: 5.7rem;
-  padding: .5rem;
+  min-height: 4.25rem;
+  padding: 0;
   border: 0;
   background: transparent;
 }
 #logos-clientes.is-looping > .logo-slot { scroll-snap-align: none; }
 #logos-clientes > .logo-slot img {
-  width: 8rem;
+  width: clamp(5rem, 14vw, 7rem);
   max-width: 100%;
-  height: 3.3rem;
+  height: clamp(3rem, 6vw, 3.75rem);
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
 }
+#logos-clientes > .logo-slot .logo-oep { height: clamp(3.75rem, 7.5vw, 4.5rem); }
+#logos-clientes > .logo-slot .logo-entel { height: clamp(1.65rem, 3.8vw, 2.125rem); }
 #clientes .carousel-controls { display: none; }
-@media (min-width: 600px) {
+@media (min-width: 500px) {
   #logos-clientes > .logo-slot { flex-basis: calc((100% - 2rem) / 3); }
 }
-@media (min-width: 960px) {
-  #logos-clientes > .logo-slot { flex-basis: calc((100% - 3rem) / 4); min-height: 6.6rem; }
+@media (min-width: 690px) {
+  #logos-clientes > .logo-slot { flex-basis: calc((100% - 3rem) / 4); }
 }
 @media (prefers-reduced-motion: reduce) {
   #clientes .carousel-controls:not([hidden]) { display: flex; }
+  #logos-clientes > .logo-slot { flex-basis: calc((100% - 3rem) / 4); }
+  #clientes .clientes-track { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 549px) {
+  #logos-clientes > .logo-slot { flex-basis: calc((100% - 1rem) / 2); }
 }

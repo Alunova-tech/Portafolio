@@ -10,6 +10,7 @@
     const position = gallery.querySelector('[data-case-position]');
     const slides = track ? Array.from(track.children) : [];
     if (slides.length < 2 || !controls || !previous || !next || !position) return;
+    const photos = slides.map((slide) => slide.querySelector('img'));
     let current = 0;
     let pendingFrame = 0;
     let timer = null;
@@ -104,7 +105,16 @@
       next.disabled = false;
       const label = `${current + 1} de ${slides.length}`;
       if (position.textContent !== label) position.textContent = label;
-      dotButtons.forEach((dot, index) => dot.setAttribute('aria-pressed', String(index === current)));
+      const focusedPhoto = photos.find((photo) => photo === document.activeElement);
+      dotButtons.forEach((dot, index) => {
+        dot.setAttribute('aria-pressed', String(index === current));
+        const photo = photos[index];
+        if (photo?.hasAttribute('data-image-preview')) photo.tabIndex = index === current ? 0 : -1;
+      });
+      const activePhoto = photos[current];
+      if (focusedPhoto && focusedPhoto !== activePhoto && activePhoto?.tabIndex === 0) {
+        activePhoto.focus({preventScroll: true});
+      }
     }
 
     function goTo(index, manual = true) {
@@ -119,7 +129,7 @@
     next.addEventListener('click', () => goTo(current + 1));
     // The zones are logical, not overlays: touch can still reach the scroll track.
     track.addEventListener('click', (event) => {
-      if (event.defaultPrevented || event.button !== 0 || !event.detail ||
+      if (event.defaultPrevented || event.target.closest('[data-image-preview]') || event.button !== 0 || !event.detail ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
           (event.pointerType || lastPointerType) !== 'mouse' || performance.now() < suppressClickUntil) return;
       const bounds = track.getBoundingClientRect();
@@ -143,7 +153,7 @@
       });
     }, {passive: true});
     track.addEventListener('keydown', (event) => {
-      if (event.target !== track) return;
+      if (event.target !== track && !event.target.matches('[data-image-preview]')) return;
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       const destinations = {ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: slides.length - 1};
       if (!(event.key in destinations)) return;
@@ -161,7 +171,7 @@
       if (pointerOrigin && Math.hypot(event.clientX - pointerOrigin.x, event.clientY - pointerOrigin.y) > 8) {
         suppressClickUntil = performance.now() + 400;
       }
-      if (event.pointerType !== 'mouse') {
+      if (event.pointerType !== 'mouse' || event.target.closest('[data-image-preview]')) {
         delete gallery.dataset.navZone;
         return;
       }

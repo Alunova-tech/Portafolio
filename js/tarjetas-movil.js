@@ -6,14 +6,14 @@
   for (const article of document.querySelectorAll('.case-projects .installation-case, .case-projects .case-study')) {
     if (!article.id || article.querySelector('.mobile-project-heading')) continue;
     const originalTitle = article.querySelector('h3');
-    const image = article.querySelector('.installation-photo > img, .case-slide img, .case-identity-image img');
-    if (!originalTitle || !image) continue;
+    const copy = article.querySelector('.installation-copy, .case-copy');
+    if (!originalTitle || !copy) continue;
     const originalLabel = article.getAttribute('aria-labelledby');
     const context = article.querySelector('.case-context, .installation-copy > .eyebrow');
     const content = document.createElement('div');
     content.id = `mobile-project-content-${article.id}`;
     content.className = 'mobile-project-body';
-    content.append(...Array.from(article.childNodes));
+    content.append(copy);
 
     const heading = document.createElement('h3');
     heading.className = 'mobile-project-heading';
@@ -21,18 +21,6 @@
     button.type = 'button';
     button.className = 'mobile-project-toggle';
     button.setAttribute('aria-controls', content.id);
-    const thumb = document.createElement('span');
-    thumb.className = 'mobile-project-thumb';
-    thumb.classList.toggle('is-identity', !!content.querySelector('.case-identity'));
-    const thumbnail = document.createElement('img');
-    thumbnail.src = image.getAttribute('src');
-    thumbnail.alt = '';
-    thumbnail.width = 160;
-    thumbnail.height = 160;
-    thumbnail.loading = 'lazy';
-    thumbnail.decoding = 'async';
-    thumb.append(thumbnail);
-
     const summary = document.createElement('span');
     summary.className = 'mobile-project-summary';
     const category = document.createElement('span');
@@ -49,12 +37,12 @@
     const indicator = document.createElement('span');
     indicator.className = 'mobile-project-indicator';
     indicator.setAttribute('aria-hidden', 'true');
-    button.append(thumb, summary, indicator);
+    button.append(summary, indicator);
     heading.append(button);
     article.append(heading, content);
     article.classList.add('mobile-project-card');
 
-    const entry = {article, originalTitle, originalLabel, heading, button, content, title, indicator, open: false, hinted: false};
+    const entry = {article, originalTitle, originalLabel, heading, button, content, title, indicator, open: false};
     entries.push(entry);
     button.addEventListener('click', () => {
       if (!compact.matches) return;
@@ -65,9 +53,6 @@
         entry.content.animate([{opacity: .5, transform: 'translateY(-5px)'}, {opacity: 1, transform: 'translateY(0)'}], {duration: 220, easing: 'ease-out'});
       }
       if (!entry.open) button.focus({preventScroll: true});
-    });
-    article.addEventListener('animationend', (event) => {
-      if (event.animationName === 'project-card-relief') article.classList.remove('has-mobile-hint');
     });
   }
   if (!entries.length) return;
@@ -99,7 +84,7 @@
     try { id = decodeURIComponent(hash.slice(1)); } catch { return null; }
     const target = document.getElementById(id);
     if (!target) return null;
-    const entry = entries.find((item) => item.article === target || item.content.contains(target));
+    const entry = entries.find((item) => item.article.contains(target));
     return entry ? {entry, target} : null;
   }
 
@@ -127,22 +112,5 @@
     const link = event.target.closest('a[href^="#"]');
     if (link) expandHash(link.getAttribute('href'));
   });
-  reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) entries.forEach(({article}) => article.classList.remove('has-mobile-hint'));
-  });
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((records) => {
-      for (const record of records) {
-        if (!record.isIntersecting || !compact.matches) continue;
-        const entry = entries.find((item) => item.button === record.target);
-        if (!entry || entry.hinted) continue;
-        entry.hinted = true;
-        if (!reducedMotion.matches) entry.article.classList.add('has-mobile-hint');
-        observer.unobserve(record.target);
-      }
-    }, {threshold: .2});
-    entries.forEach(({button}) => observer.observe(button));
-  }
   syncLayout();
 })();

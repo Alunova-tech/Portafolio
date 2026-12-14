@@ -24,6 +24,10 @@
       if (isOpen() && event.target.closest('a[href]')) setMenuOpen(false);
     });
 
+    document.addEventListener('focusin', (event) => {
+      if (isOpen() && !header.contains(event.target)) setMenuOpen(false);
+    });
+
     document.addEventListener('click', (event) => {
       if (isOpen() && !menu.contains(event.target) && !menuButton.contains(event.target)) {
         setMenuOpen(false);

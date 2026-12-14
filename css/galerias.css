@@ -52,16 +52,6 @@
 }
 .case-projects .case-gallery-controls [data-case-previous] { left: .65rem; }
 .case-projects .case-gallery-controls [data-case-next] { right: .65rem; }
-.case-projects .case-gallery-controls [data-case-previous]::before,
-.case-projects .case-gallery-controls [data-case-next]::before {
-  content: "";
-  width: .5rem;
-  height: .5rem;
-  border-top: 2px solid currentColor;
-  border-right: 2px solid currentColor;
-}
-.case-projects .case-gallery-controls [data-case-previous]::before { transform: rotate(-135deg); margin-left: .2rem; }
-.case-projects .case-gallery-controls [data-case-next]::before { transform: rotate(45deg); margin-right: .2rem; }
 .case-projects .case-gallery-controls [data-case-previous]:focus-visible,
 .case-projects .case-gallery-controls [data-case-next]:focus-visible { opacity: 1; pointer-events: auto; }
 .case-projects .case-gallery-position {
@@ -100,6 +90,6 @@
   .case-projects .case-gallery[data-nav-zone="next"] [data-case-next] { opacity: 1; pointer-events: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .case-projects .case-gallery-controls button::before,
+  .case-projects .case-gallery-controls button,
   .case-projects .case-gallery-controls button::after { transition: none; }
 }

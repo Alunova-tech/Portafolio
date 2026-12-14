@@ -3,6 +3,27 @@
   if (!hero) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const stage = hero.querySelector('.hero-visual');
+  const field = stage?.querySelector('.hero-field');
+  if (field) {
+    const centerField = () => {
+      field.style.removeProperty('--field-x');
+      field.style.removeProperty('--field-y');
+    };
+    stage.addEventListener('pointermove', (event) => {
+      if (!finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
+      const bounds = stage.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - .5;
+      const y = (event.clientY - bounds.top) / bounds.height - .5;
+      field.style.setProperty('--field-x', `${x * 24}px`);
+      field.style.setProperty('--field-y', `${y * 18}px`);
+    }, {passive: true});
+    stage.addEventListener('pointerleave', centerField);
+    stage.addEventListener('pointercancel', centerField);
+    reducedMotion.addEventListener('change', centerField);
+    finePointer.addEventListener('change', centerField);
+  }
   const entries = new Map();
   let introStarted = false;
   let equipmentStarted = false;
@@ -54,6 +75,7 @@
     hero.querySelectorAll('.hero-title-line > span').forEach((line, index) => {
       animateEntry(line, 'animate__fadeInUp', index * 90, 780);
     });
+    animateEntry(hero.querySelector('.hero-lead'), 'animate__fadeIn', 135, 570);
     animateEntry(hero.querySelector('.hero-actions'), 'animate__fadeInUp', 180, 620);
     hero.querySelectorAll('.hero-solutions a').forEach((link, index) => {
       animateEntry(link, 'animate__fadeInUp', 260 + index * 65, 620);

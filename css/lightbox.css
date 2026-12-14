@@ -1,30 +1,16 @@
-.has-image-preview { position: relative; }
-.image-preview-trigger {
-  position: absolute;
-  z-index: 4;
-  top: .65rem;
-  right: .65rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding: .55rem .85rem;
-  border: 1px solid #ffffff70;
-  border-radius: 2rem;
-  color: #fff;
-  background: #21103fe8;
-  box-shadow: 0 3px 16px #10091c30;
-  font: inherit;
-  font-size: .875rem;
-  font-weight: 600;
-  line-height: 1.3;
-  cursor: pointer;
-  transition: background-color .18s ease, border-color .18s ease;
+.can-preview-image {
+  cursor: zoom-in;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
 }
-.image-preview-trigger:hover { border-color: #fff; background: #4b1a92; }
-.image-preview-trigger:focus-visible { outline: 3px solid var(--lime, #c9f63a); outline-offset: 3px; }
-.can-preview-image { cursor: zoom-in; }
+#hero .hero-equipment > img[data-image-preview] { pointer-events: auto; }
+:is(#hero, #servicios, #portafolio) .can-preview-image:focus-visible {
+  outline: 3px solid #5720ac;
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 6px #fff;
+}
+.service-figure:has(.can-preview-image) figcaption,
+.installation-photo:has(.can-preview-image) figcaption { pointer-events: none; }
 body.image-lightbox-open { overflow: hidden; }
 .image-lightbox {
   inset: 0;
@@ -44,21 +30,22 @@ body.image-lightbox-open { overflow: hidden; }
 .image-lightbox[open] { display: flex; flex-direction: column; }
 .image-lightbox::backdrop { background: #10071ed9; backdrop-filter: blur(8px); }
 .image-lightbox-header { display: flex; flex: 0 0 auto; align-items: center; gap: 1rem; min-width: 0; padding: .7rem 1rem; border-bottom: 1px solid #ffffff1f; }
+.image-lightbox-heading { flex: 1; min-width: 0; }
 .image-lightbox-header h2 { flex: 1; min-width: 0; margin: 0; color: #fff; font: inherit; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.image-lightbox-kind { margin: .2rem 0 0; color: #ded3ef; font-size: .875rem; line-height: 1.4; }
 .image-lightbox-position { flex: 0 0 auto; color: #ded3ef; font-size: .875rem; font-variant-numeric: tabular-nums; }
-.image-lightbox-close { flex: 0 0 auto; min-width: 2.75rem; min-height: 2.75rem; padding: .5rem .85rem; border: 1px solid #ffffff60; border-radius: 2rem; color: #fff; background: #ffffff0a; font: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; }
+.image-lightbox-close { display: grid; place-items: center; flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 1px solid #ffffff60; border-radius: 50%; color: #fff; background: #ffffff0a; cursor: pointer; }
+.image-lightbox-close > .alunova-icon { display: block; width: 1.25rem; height: 1.25rem; }
 .image-lightbox-close:hover { background: #ffffff18; border-color: #fff; }
 .image-lightbox-stage { position: relative; display: flex; flex: 1 1 auto; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 1rem 4.5rem; overflow: hidden; touch-action: pan-y pinch-zoom; }
 .image-lightbox-image { display: block; flex: 0 1 auto; width: auto; height: auto; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; }
 .image-lightbox-stage[aria-busy="true"] .image-lightbox-image { opacity: .35; }
 .image-lightbox-stage[aria-busy="true"]::after { content: ""; position: absolute; top: 50%; left: 50%; width: 1.75rem; height: 1.75rem; margin: -.875rem 0 0 -.875rem; border: 2px solid #ffffff30; border-top-color: var(--lime, #c9f63a); border-radius: 50%; animation: lightbox-loading .8s linear infinite; pointer-events: none; }
 .image-lightbox-error { position: absolute; max-width: 30rem; padding: 1.25rem; color: #fff; background: #21103fe8; font-size: 1rem; line-height: 1.6; text-align: center; }
-.image-lightbox-nav { position: absolute; top: 50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; min-width: 2.75rem; padding: 0; border: 1px solid #ffffff70; border-radius: 50%; color: #fff; background: #21103fe8; font-size: 0; transform: translateY(-50%); cursor: pointer; }
-.image-lightbox-nav::before { content: ""; width: .5rem; height: .5rem; border-top: 2px solid currentColor; border-right: 2px solid currentColor; }
+.image-lightbox-nav { position: absolute; top: 50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 1px solid #ffffff70; border-radius: 50%; color: #fff; background: #21103fe8; transform: translateY(-50%); cursor: pointer; }
+.image-lightbox-nav > .alunova-icon { display: block; width: 1.25rem; height: 1.25rem; }
 .image-lightbox-previous { left: .75rem; }
 .image-lightbox-next { right: .75rem; }
-.image-lightbox-previous::before { transform: rotate(-135deg); margin-left: .2rem; }
-.image-lightbox-next::before { transform: rotate(45deg); margin-right: .2rem; }
 .image-lightbox-nav:hover { background: #4b1a92; border-color: #fff; }
 .image-lightbox :focus-visible { outline: 3px solid var(--lime, #c9f63a); outline-offset: 3px; }
 .image-lightbox-stage:focus-visible { outline-offset: -4px; }
@@ -73,6 +60,5 @@ body.image-lightbox-open { overflow: hidden; }
   .image-lightbox-nav { background: #21103fcc; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .image-preview-trigger { transition: none; }
   .image-lightbox-stage[aria-busy="true"]::after { animation: none; }
 }

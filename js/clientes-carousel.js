@@ -9,7 +9,7 @@
   const next = controls?.querySelector('[data-clientes-next]');
   const positionLabel = controls?.querySelector('.carousel-position');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const speed = 36; // Pixels per second, independent of the screen refresh rate.
+  const speed = 26; // Pixels per second, independent of the screen refresh rate.
   let copies = [];
   let cycle = 0;
   let position = 0;

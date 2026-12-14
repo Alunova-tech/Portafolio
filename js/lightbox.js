@@ -1,6 +1,25 @@
 (() => {
   if (!('HTMLDialogElement' in window) || !HTMLDialogElement.prototype.showModal) return;
 
+  function createIcon(name) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.classList.add('alunova-icon');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '24');
+    svg.setAttribute('height', '24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.7');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', `img/icons/alunova.svg#${name}`);
+    svg.append(use);
+    return svg;
+  }
+
   const dialog = document.createElement('dialog');
   dialog.id = 'image-lightbox';
   dialog.className = 'image-lightbox';
@@ -9,6 +28,12 @@
   header.className = 'image-lightbox-header';
   const title = document.createElement('h2');
   title.id = 'image-lightbox-title';
+  const heading = document.createElement('div');
+  heading.className = 'image-lightbox-heading';
+  const kind = document.createElement('p');
+  kind.className = 'image-lightbox-kind';
+  kind.hidden = true;
+  heading.append(title, kind);
   const position = document.createElement('span');
   position.className = 'image-lightbox-position';
   position.setAttribute('aria-live', 'polite');
@@ -16,9 +41,9 @@
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'image-lightbox-close';
-  close.textContent = 'Cerrar';
+  close.append(createIcon('close'));
   close.setAttribute('aria-label', 'Cerrar vista ampliada');
-  header.append(title, position, close);
+  header.append(heading, position, close);
 
   const stage = document.createElement('div');
   stage.className = 'image-lightbox-stage';
@@ -39,7 +64,7 @@
     button.type = 'button';
     button.className = `image-lightbox-nav image-lightbox-${direction}`;
     button.setAttribute('aria-label', label);
-    button.textContent = label;
+    button.append(createIcon(direction === 'previous' ? 'chevron-left' : 'chevron-right'));
     return button;
   }
   const previous = navigationButton('previous', 'Imagen anterior');
@@ -52,13 +77,27 @@
   let current = 0;
   let opener = null;
   let gesture = null;
+  const serviceDialog = document.querySelector('#service-dialog');
+  const serviceImage = serviceDialog?.querySelector('#service-dialog-image');
+
+  function sourceKind(source) {
+    if (source.label) return source.label;
+    const caption = source.closest?.('figure')?.querySelector('figcaption')?.textContent.trim() || '';
+    if (/catálogo|conceptual|fotografía real/i.test(caption)) return caption;
+    if (/imagen de catálogo/i.test(source.alt || '')) return 'Imagen de catálogo';
+    if (/conceptual/i.test(source.alt || '')) return 'Visualización conceptual';
+    return '';
+  }
 
   function render() {
     if (!activeGroup) return;
     const source = activeGroup.images[current];
+    activeGroup.onSelect?.(current);
     error.hidden = true;
     stage.setAttribute('aria-busy', 'true');
     image.alt = source.alt || '';
+    kind.textContent = sourceKind(source);
+    kind.hidden = !kind.textContent;
     // Only the requested source is loaded; the other images stay in their page groups.
     image.src = source.currentSrc || source.src;
     position.textContent = `${current + 1} / ${activeGroup.images.length}`;
@@ -67,12 +106,13 @@
     next.hidden = activeGroup.images.length < 2;
   }
 
-  function show(group, trigger) {
-    if (!group.images.length || document.querySelector('dialog[open]')) return;
+  function show(group, trigger, index) {
+    if (!group.images.length || dialog.open) return;
+    const openDialog = document.querySelector('dialog[open]');
+    if (openDialog && (openDialog !== serviceDialog || trigger !== serviceImage)) return;
     activeGroup = group;
     opener = trigger;
-    const requested = typeof group.getIndex === 'function' ? group.getIndex() : 0;
-    current = Math.max(0, Math.min(group.images.length - 1, requested));
+    current = group.selectedIndex ?? index;
     title.textContent = group.title;
     dialog.showModal();
     document.body.classList.add('image-lightbox-open');
@@ -142,40 +182,169 @@
     image.removeAttribute('src');
   });
 
-  function attach(host, group, clickableImage = false) {
-    if (!host || !group.images.length || host.querySelector('.image-preview-trigger')) return;
-    host.classList.add('has-image-preview');
-    const trigger = document.createElement('button');
-    trigger.type = 'button';
-    trigger.className = 'image-preview-trigger';
-    trigger.textContent = 'Ampliar';
-    trigger.setAttribute('aria-haspopup', 'dialog');
-    trigger.setAttribute('aria-controls', dialog.id);
-    trigger.setAttribute('aria-label', `Ampliar: ${group.title}`);
-    trigger.addEventListener('click', () => show(group, trigger));
-    host.append(trigger);
-    if (clickableImage) {
-      group.images[0].classList.add('can-preview-image');
-      group.images[0].addEventListener('click', (event) => {
-        if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-        show(group, trigger);
-      });
-    }
-  }
+  function attachImage(source, group, index = 0) {
+    if (!source || !group.images.length || source.hasAttribute('data-image-preview') || source.closest('button, a')) return;
+    source.dataset.imagePreview = 'true';
+    source.classList.add('can-preview-image');
+    source.setAttribute('role', 'button');
+    source.setAttribute('aria-haspopup', 'dialog');
+    source.setAttribute('aria-controls', dialog.id);
+    source.setAttribute('aria-label', `Ampliar: ${source.alt || group.title}`);
+    const track = source.closest('[data-case-track]');
+    const selected = track?.closest('[data-case-gallery]')?.querySelector('[data-case-dot][aria-pressed="true"]');
+    source.tabIndex = index === Number(selected?.dataset.caseDot ?? 0) ? 0 : -1;
+    source.draggable = false;
+    let activation = null;
+    let dragged = false;
 
-  const heroImage = document.querySelector('.hero-media > img');
-  if (heroImage) attach(heroImage.parentElement, {title: 'Equipos ALUNOVA · Fotografía real', images: [heroImage]}, true);
-  const installationImage = document.querySelector('.installation-photo > img');
-  if (installationImage) attach(installationImage.parentElement, {title: 'Montaje audiovisual del OEP · Fotografía real', images: [installationImage]}, true);
-  for (const gallery of document.querySelectorAll('[data-case-gallery]')) {
-    const images = Array.from(gallery.querySelectorAll('[data-case-track] .case-slide img'));
-    attach(gallery, {
-      title: gallery.getAttribute('aria-label') || 'Imágenes del proyecto',
-      images,
-      getIndex: () => {
-        const selected = gallery.querySelector('[data-case-dot][aria-pressed="true"]');
-        return selected ? Number(selected.dataset.caseDot) : 0;
-      },
+    // Do not turn the end of a swipe, pan or native drag into a photo click.
+    source.addEventListener('pointerdown', (event) => {
+      dragged = !event.isPrimary || event.button !== 0;
+      if (dragged) {
+        activation = null;
+        return;
+      }
+      activation = {id: event.pointerId, x: event.clientX, y: event.clientY, scroll: track?.scrollLeft || 0};
+    });
+    function checkDrag(event) {
+      if (activation?.id !== event.pointerId) return;
+      if (Math.hypot(event.clientX - activation.x, event.clientY - activation.y) > 8 ||
+          (track && Math.abs(track.scrollLeft - activation.scroll) > 4)) dragged = true;
+    }
+    source.addEventListener('pointermove', checkDrag);
+    source.addEventListener('pointerup', (event) => {
+      checkDrag(event);
+      activation = null;
+    });
+    source.addEventListener('pointercancel', () => {
+      activation = null;
+      dragged = true;
+    });
+    source.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.detail && dragged) return;
+      show(group, source, index);
+    });
+    source.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !['Enter', ' '].includes(event.key)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!event.repeat) show(group, source, index);
     });
   }
+
+  const heroImage = document.querySelector('.hero-equipment > img, .hero-media > img');
+  if (heroImage) attachImage(heroImage, {title: 'Equipos ALUNOVA', images: [heroImage]});
+  const installationImage = document.querySelector('.installation-photo > img');
+  if (installationImage) attachImage(installationImage, {title: 'Montaje audiovisual del OEP · Fotografía real', images: [installationImage]});
+  const identity = document.querySelector('#biblioteca-cdd .case-identity');
+  const identityImage = identity?.querySelector('img');
+  if (identityImage) attachImage(identityImage, {title: 'Biblioteca CDD · Identidad del proyecto', images: [identityImage]});
+  for (const gallery of document.querySelectorAll('[data-case-gallery]')) {
+    const images = Array.from(gallery.querySelectorAll('[data-case-track] .case-slide img'));
+    const group = {
+      title: gallery.getAttribute('aria-label') || 'Imágenes del proyecto',
+      images,
+    };
+    images.forEach((source, index) => attachImage(source, group, index));
+  }
+
+  // The cover and studio view precede the original material in both viewers.
+  const oep = {src: 'img/servicios/alquiler.webp', alt: 'Pantallas y laptops instaladas para una actividad del OEP', label: 'Fotografía real'};
+  const eventDisplays = {src: 'img/servicios/eventos.webp', alt: 'Pantallas sobre pedestales en un evento', label: 'Fotografía real'};
+  const installation = {src: 'img/servicios/montaje.webp', alt: 'Tótem táctil y pantalla LED de ALUNOVA en un montaje', label: 'Fotografía real'};
+  const laptop = {src: 'img/servicios/laptops.webp', alt: 'Una modelo sostiene una laptop', label: 'Imagen de catálogo'};
+  const relatedServiceImages = {
+    pantallas: [oep, eventDisplays, installation],
+    totems: [
+      {src: 'img/servicios/venta.webp', alt: 'Dos tótems táctiles con la identidad de ALUNOVA', label: 'Imagen de catálogo'},
+      installation,
+    ],
+    laptops: [laptop, oep],
+    interaccion: [
+      {src: 'img/servicios/aplicaciones.webp', alt: 'Interfaces de ruleta y trivia para pantallas táctiles', label: 'Imagen de catálogo'},
+      {src: 'img/aplicaciones/mallasa-mapa.webp', alt: 'Mapa táctil con los siete sectores ilustrados de Mallasa', label: 'Captura de la aplicación'},
+      {src: 'img/aplicaciones/alunova-play.webp', alt: 'Una visitante utiliza un tótem de ALUNOVA Play', label: 'Visualización conceptual'},
+    ],
+    stands: [
+      {src: 'img/servicios/stands.webp', alt: 'Propuesta de stand con pantallas y mobiliario', label: 'Diseño conceptual'},
+    ],
+    venta: [eventDisplays, laptop],
+  };
+
+  const serviceGroups = new Map();
+  for (const card of document.querySelectorAll('.service-card[data-service-id]')) {
+    const cover = card.querySelector('img.service-media');
+    if (!cover) continue;
+    const id = card.dataset.serviceId;
+    const name = card.querySelector('h3')?.textContent.trim() || 'Servicio de ALUNOVA';
+    const related = relatedServiceImages[id] || [];
+    const sameCover = (source) => new URL(source.src, document.baseURI).pathname === new URL(cover.src).pathname;
+    const label = sourceKind(cover) || related.find(sameCover)?.label;
+    const images = [{src: cover.src, alt: cover.alt, label}];
+    if (related.length) {
+      const studio = {
+        src: `img/servicios/estudio/${id}.webp`,
+        alt: `${name} en estudio`,
+        label: id === 'stands' ? 'Diseño conceptual' : 'Visualización de estudio',
+      };
+      images.push(...[studio, ...related].filter((source) => !sameCover(source)));
+    }
+    const group = {title: name, images};
+    serviceGroups.set(id, group);
+    attachImage(cover, group);
+  }
+
+  const thumbnails = serviceDialog?.querySelector('#service-thumbnails');
+  const serviceKind = serviceDialog?.querySelector('#service-image-kind');
+  if (!serviceImage || !thumbnails) return;
+
+  // Keep the same trigger and listeners when another service opens in the shared dialog.
+  const detailGroup = {title: '', images: [], selectedIndex: 0, onSelect: selectServiceImage};
+
+  function selectServiceImage(index) {
+    const source = detailGroup.images[index];
+    if (!source) return;
+    detailGroup.selectedIndex = index;
+    if (serviceImage.src !== new URL(source.src, document.baseURI).href) serviceImage.src = source.src;
+    serviceImage.alt = source.alt;
+    serviceImage.setAttribute('aria-label', `Ampliar: ${source.alt || detailGroup.title}`);
+    if (serviceKind) {
+      serviceKind.textContent = sourceKind(source);
+      serviceKind.hidden = !serviceKind.textContent;
+    }
+    Array.from(thumbnails.children).forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  }
+
+  function thumbnail(source, index) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'service-thumbnail';
+    button.setAttribute('aria-label', `Ver imagen ${index + 1} de ${detailGroup.images.length}: ${source.alt}`);
+    button.setAttribute('aria-controls', serviceImage.id);
+    button.addEventListener('click', () => selectServiceImage(index));
+    const preview = document.createElement('img');
+    preview.alt = '';
+    preview.loading = 'lazy';
+    preview.decoding = 'async';
+    preview.src = source.src;
+    button.append(preview);
+    return button;
+  }
+
+  serviceDialog.addEventListener('serviceopen', (event) => {
+    const group = serviceGroups.get(event.detail?.id);
+    detailGroup.images = group?.images || [];
+    detailGroup.title = group?.title || '';
+    thumbnails.hidden = detailGroup.images.length < 2;
+    thumbnails.replaceChildren(...(thumbnails.hidden ? [] : detailGroup.images.map(thumbnail)));
+    if (!group) {
+      if (serviceKind) serviceKind.hidden = true;
+      return;
+    }
+    selectServiceImage(0);
+    attachImage(serviceImage, detailGroup);
+  });
 })();

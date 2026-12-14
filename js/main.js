@@ -41,8 +41,13 @@
   const preview = document.querySelector('#inquiry-preview');
   const selectionBody = document.querySelector('#inquiry-selection-body');
   const selectionToggle = document.querySelector('#selection-toggle');
+  const selectionSummary = document.createElement('p');
+  selectionSummary.className = 'selection-intro';
+  selectionSummary.hidden = true;
+  selectionBody?.before(selectionSummary);
   const compactSelection = window.matchMedia('(max-width: 599px)');
   const bar = document.querySelector('#inquiry-bar');
+  const mobileHeader = window.matchMedia('(max-width: 767px)');
   const hero = document.querySelector('#hero');
   const contact = document.querySelector('#contacto');
   const header = document.querySelector('.mega-header');
@@ -60,7 +65,8 @@
     if (!bar) return;
     const heroVisible = hero && hero.getBoundingClientRect().bottom > (header?.offsetHeight || 0);
     const contactReached = contact && contact.getBoundingClientRect().top < window.innerHeight;
-    const visible = state.items.length > 0 && !heroVisible && !contactReached;
+    // The sticky header keeps the inquiry accessible without covering mobile cards.
+    const visible = state.items.length > 0 && !mobileHeader.matches && !heroVisible && !contactReached;
     bar.hidden = !visible;
     document.body.classList.toggle('has-inquiry-bar', visible);
     barUpdateScheduled = false;
@@ -141,7 +147,7 @@
   }
 
   function formatDate(value) {
-    return value ? value.split('-').reverse().join('/') : 'Por definir';
+    return value ? value.split('-').reverse().join('/') : '';
   }
 
   function selectedCategories() {
@@ -150,6 +156,15 @@
 
   function needsInstallation() {
     return selectedCategories().has('alquilar') || state.items.some((item) => item.id === 'stands');
+  }
+
+  function dateLabels(categories) {
+    const only = categories.size === 1 ? [...categories][0] : null;
+    const startLabels = {alquilar: 'Primer día de uso', comprar: 'Entrega deseada', crear: 'Fecha requerida'};
+    return {
+      start: startLabels[only] || 'Inicio o fecha requerida',
+      end: only === 'alquilar' ? 'Último día de uso' : 'Fecha de fin',
+    };
   }
 
   function updateAdaptiveFields() {
@@ -166,20 +181,28 @@
     if (fields.instalacion_fecha) fields.instalacion_fecha.disabled = !showInstallationDate;
     const names = [...categories].map((category) => ({alquilar: 'alquiler', crear: 'diseño y desarrollo', comprar: 'compra de equipos'}[category]));
     const context = document.querySelector('#inquiry-context');
-    const message = names.length ? `Detalles para ${names.join(' + ')}. Puedes dejar lo que aún no esté definido.` : 'Añade servicios para ver las preguntas de tu proyecto, o cuéntanos tu idea en las notas.';
+    const message = names.length ? `Detalles para ${names.join(' + ')}.` : 'Elige servicios o cuéntanos tu idea en las notas.';
     if (context && context.textContent !== message) context.textContent = message;
-    const only = categories.size === 1 ? [...categories][0] : null;
+    const labels = dateLabels(categories);
     const startLabel = document.querySelector('#consulta-inicio-etiqueta');
     const endLabel = document.querySelector('#consulta-fin-etiqueta');
-    if (startLabel) startLabel.textContent = only === 'alquilar' ? 'Primer día de uso' : only === 'comprar' ? 'Entrega deseada' : only === 'crear' ? 'Fecha requerida' : 'Inicio o fecha requerida';
-    if (endLabel) endLabel.textContent = only === 'alquilar' ? 'Último día de uso' : 'Fecha de fin (si corresponde)';
+    if (startLabel) startLabel.textContent = labels.start;
+    if (endLabel) endLabel.textContent = labels.end;
   }
 
   function buildMessage() {
     const values = state.fields;
     const categories = selectedCategories();
-    const lines = ['Hola ALUNOVA, quisiera solicitar una cotización.', '', 'Servicios'];
-    if (!state.items.length) lines.push('Por definir');
+    const lines = ['Hola ALUNOVA, quisiera solicitar una cotización.'];
+    function addAnswers(heading, entries) {
+      const answers = entries.filter(([, value]) => value?.trim())
+        .map(([label, value]) => `${label}: ${value.trim()}`);
+      if (!answers.length) return;
+      lines.push('');
+      if (heading) lines.push(heading);
+      lines.push(...answers);
+    }
+    if (state.items.length) lines.push('', 'Servicios');
     for (const item of state.items) {
       const service = services.get(item.id);
       const quantity = service.hasQuantity ? ` · Cantidad: ${item.quantity}` : '';
@@ -187,33 +210,36 @@
       lines.push(`- ${service.title} (${category})${quantity}`);
     }
     if (state.references.length) lines.push('', 'Proyectos de referencia', ...state.references.map((value) => `- ${value}`));
-    lines.push('', `Nombre: ${values.nombre?.trim() || 'Por completar'}`);
-    if (values.email?.trim()) lines.push(`Correo: ${values.email.trim()}`);
-    const startTitle = categories.size === 1 && categories.has('comprar') ? 'Entrega deseada' : categories.size === 1 && categories.has('alquilar') ? 'Primer día de uso' : 'Inicio o fecha requerida';
-    lines.push(`${startTitle}: ${formatDate(values.fecha_inicio)}`);
-    lines.push(`Fecha de fin: ${formatDate(values.fecha_fin)}`);
-    lines.push(`Lugar: ${values.lugar?.trim() || 'Por definir'}`);
-    if (categories.has('alquilar')) {
-      lines.push('', 'Alquiler de equipos');
-      lines.push(`Uso o actividad: ${values.alquiler_uso?.trim() || 'Por definir'}`);
-    }
+    const labels = dateLabels(categories);
+    addAnswers('', [
+      ['Nombre', values.nombre],
+      ['Correo', values.email],
+      [labels.start, formatDate(values.fecha_inicio)],
+      [labels.end, formatDate(values.fecha_fin)],
+      ['Lugar', values.lugar],
+      ['Uso o actividad', categories.has('alquilar') ? values.alquiler_uso : ''],
+    ]);
     if (categories.has('crear')) {
-      lines.push('', 'Diseño y desarrollo');
-      for (const [name, label] of [['crear_objetivo', 'Objetivo'], ['crear_publico', 'Público'], ['crear_funcionamiento', 'Funcionamiento o espacio esperado'], ['crear_contenidos', 'Materiales disponibles']]) {
-        lines.push(`${label}: ${values[name]?.trim() || 'Por definir'}`);
-      }
+      addAnswers('Diseño y desarrollo', [
+        ['Objetivo', values.crear_objetivo],
+        ['Público', values.crear_publico],
+        ['Funcionamiento o espacio esperado', values.crear_funcionamiento],
+        ['Materiales disponibles', values.crear_contenidos],
+      ]);
     }
     if (categories.has('comprar')) {
-      lines.push('', 'Compra de equipos');
-      for (const [name, label] of [['compra_equipos', 'Equipos solicitados'], ['compra_caracteristicas', 'Características y uso'], ['compra_entrega', 'Condiciones de entrega']]) {
-        lines.push(`${label}: ${values[name]?.trim() || 'Por definir'}`);
-      }
+      addAnswers('Compra de equipos', [
+        ['Equipos solicitados', values.compra_equipos],
+        ['Características y uso', values.compra_caracteristicas],
+        ['Condiciones de entrega', values.compra_entrega],
+      ]);
     }
     if (needsInstallation()) {
-      lines.push('', 'Instalación y montaje');
-      lines.push(`Montaje: ${{'por-definir': 'Por definir', si: 'Sí, necesito montaje', no: 'Solo equipos o servicio'}[values.montaje]}`);
+      lines.push('');
+      if (values.montaje === 'no') lines.push('Solo equipos o servicio, sin montaje.');
+      if (values.montaje === 'si') lines.push('Necesito montaje.');
       if (values.montaje !== 'no') {
-        lines.push(`Fecha tentativa de instalación: ${formatDate(values.instalacion_fecha)}`);
+        if (values.instalacion_fecha) lines.push(`Fecha tentativa de instalación: ${formatDate(values.instalacion_fecha)}`);
         lines.push('Instalación pendiente de coordinación y disponibilidad del equipo.');
       }
     }
@@ -225,14 +251,26 @@
     if (preview) preview.textContent = buildMessage();
   }
 
+  function shouldExpandSelection() {
+    return state.items.length <= 2 || dialogOpeners.get(inquiryDialog)?.hasAttribute('data-project-request') ||
+      itemList.querySelector('input:invalid') !== null || selectionBody?.contains(document.activeElement);
+  }
+
   function updateSelectionLayout() {
     if (!selectionBody || !selectionToggle) return;
     const canCollapse = compactSelection.matches && state.items.length > 0;
     const expanded = !canCollapse || selectionExpanded;
     selectionBody.hidden = !expanded;
+    selectionSummary.hidden = expanded;
+    if (!expanded) {
+      selectionSummary.textContent = state.items.map(({id, quantity}) => {
+        const service = services.get(id);
+        return service.hasQuantity ? `${quantity} × ${service.title}` : service.title;
+      }).join(' · ');
+    }
     selectionToggle.hidden = !canCollapse;
     selectionToggle.setAttribute('aria-expanded', String(expanded));
-    selectionToggle.textContent = expanded ? 'Ocultar' : 'Ver servicios';
+    selectionToggle.setAttribute('aria-label', expanded ? 'Ocultar servicios seleccionados' : 'Mostrar servicios seleccionados');
   }
 
   selectionToggle?.addEventListener('click', () => {
@@ -240,30 +278,124 @@
     updateSelectionLayout();
   });
   compactSelection.addEventListener('change', () => {
-    selectionExpanded = false;
+    selectionExpanded = shouldExpandSelection();
     updateSelectionLayout();
   });
 
-  function updateButtons() {
-    for (const service of services.values()) {
-      service.card.classList.toggle('is-selected', state.items.some((item) => services.get(item.id) === service));
+  function createIcon(name) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const icon = document.createElementNS(ns, 'svg');
+    icon.setAttribute('class', 'alunova-icon');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.setAttribute('focusable', 'false');
+    const shape = document.createElementNS(ns, 'use');
+    shape.setAttribute('href', `img/icons/alunova.svg#${name}`);
+    icon.append(shape);
+    return icon;
+  }
+
+  function createQuantityStepper(item, onCard) {
+    const service = services.get(item.id);
+    const stepper = document.createElement('div');
+    stepper.className = onCard ? 'service-quantity' : 'quantity-stepper';
+    stepper.setAttribute('role', 'group');
+    stepper.setAttribute('aria-label', `Cantidad de ${service.title}`);
+    const input = document.createElement('input');
+    input.type = 'number';
+    input.min = '1';
+    input.max = '999';
+    input.step = '1';
+    input.required = true;
+    input.inputMode = 'numeric';
+    input.value = String(item.quantity);
+    input.dataset.quantityService = item.id;
+    input.setAttribute('aria-label', `Cantidad de ${service.title}`);
+
+    function stepButton(direction, icon, action) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.quantityStep = String(direction);
+      button.setAttribute('aria-label', `${action} de ${service.title}`);
+      button.append(createIcon(icon));
+      return button;
     }
+    const decrease = stepButton(-1, 'minus', 'Reducir cantidad');
+    const increase = stepButton(1, 'plus', 'Aumentar cantidad');
+    stepper.append(decrease, input, increase);
+    updateQuantityControls(input);
+    input.addEventListener('input', () => {
+      if (!updateQuantityControls(input)) return;
+      item.quantity = input.valueAsNumber;
+      const other = onCard
+        ? itemList.querySelector(`[data-quantity-service="${item.id}"]`)
+        : service.card.querySelector('[data-quantity-service]');
+      if (other) {
+        other.value = String(item.quantity);
+        updateQuantityControls(other);
+      }
+      updateSelectionLayout();
+      updatePreview();
+      persist();
+    });
+    if (onCard) {
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') input.reportValidity();
+      });
+      input.addEventListener('blur', () => {
+        if (!input.validity.valid && selectionStatus) {
+          selectionStatus.textContent = `Cantidad no válida para ${service.title}. Se conserva ${item.quantity}.`;
+        }
+        input.value = String(item.quantity);
+        updateQuantityControls(input);
+      });
+    }
+    stepper.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-quantity-step]');
+      if (!button || button.disabled || !updateQuantityControls(input)) return;
+      if (onCard && button === decrease && item.quantity === 1) {
+        changeService(item.id);
+        service.card.querySelector('[data-add-service]')?.focus({preventScroll: true});
+        return;
+      }
+      input.value = String(item.quantity + Number(button.dataset.quantityStep));
+      input.dispatchEvent(new Event('input', {bubbles: true}));
+      if (button.disabled) (button === increase ? decrease : increase).focus({preventScroll: true});
+      if (onCard && selectionStatus) selectionStatus.textContent = `${service.title}, cantidad ${item.quantity}.`;
+    });
+    return stepper;
+  }
+
+  function updateButtons() {
     document.querySelectorAll('[data-add-service]').forEach((button) => {
-      const selected = state.items.some((item) => item.id === button.dataset.addService);
+      const item = state.items.find((entry) => entry.id === button.dataset.addService);
+      const selected = Boolean(item);
       const service = services.get(button.dataset.addService);
       button.setAttribute('aria-pressed', String(selected));
-      button.textContent = button.closest('.service-card')
-        ? (selected ? 'En tu consulta' : 'Añadir a consulta')
-        : (selected ? 'Añadido a mi consulta' : 'Añadir a mi consulta');
+      const isCardAction = Boolean(button.closest('.service-card'));
+      if (isCardAction && service) {
+        service.card.classList.toggle('is-selected', selected);
+        if (service.hasQuantity) {
+          const stepper = service.card.querySelector('.service-quantity');
+          button.hidden = selected;
+          if (selected && !stepper) button.after(createQuantityStepper(item, true));
+          if (!selected) stepper?.remove();
+        }
+      }
+      const label = selected ? 'Quitar' : isCardAction ? 'Añadir' : 'Añadir a mi consulta';
+      if (isCardAction) button.textContent = label;
+      else button.replaceChildren(createIcon(selected ? 'minus' : 'plus'), label);
       if (service) button.setAttribute('aria-label', `${selected ? 'Quitar' : 'Añadir'} ${service.title} ${selected ? 'de' : 'a'} mi consulta`);
     });
     document.querySelectorAll('[data-inquiry-count]').forEach((counter) => {
       counter.textContent = String(state.items.length);
       const headerAction = counter.closest('.header-contact[data-open-inquiry]');
       if (headerAction) {
+        const actionLabel = headerAction.querySelector('[data-inquiry-label]');
+        if (actionLabel) actionLabel.textContent = state.items.length ? 'Mi consulta' : 'Hablemos';
         counter.hidden = state.items.length === 0;
         headerAction.setAttribute('aria-label', state.items.length
-          ? `Hablemos, ${state.items.length} ${state.items.length === 1 ? 'servicio' : 'servicios'} en tu consulta`
+          ? `Mi consulta, ${state.items.length} ${state.items.length === 1 ? 'servicio' : 'servicios'}`
           : 'Hablemos, preparar una consulta');
       }
     });
@@ -305,40 +437,14 @@
         quantity.className = 'inquiry-quantity';
         const text = document.createElement('span');
         text.textContent = 'Cantidad';
-        const stepper = document.createElement('div');
-        stepper.className = 'quantity-stepper';
-        const decrease = document.createElement('button');
-        decrease.type = 'button';
-        decrease.dataset.quantityStep = '-1';
-        decrease.dataset.quantityTarget = item.id;
-        decrease.textContent = '−';
-        decrease.setAttribute('aria-label', `Reducir cantidad de ${service.title}`);
-        const input = document.createElement('input');
-        input.type = 'number';
-        input.min = '1';
-        input.max = '999';
-        input.step = '1';
-        input.required = true;
-        input.inputMode = 'numeric';
-        input.value = String(item.quantity);
-        input.dataset.quantityService = item.id;
-        input.setAttribute('aria-label', `Cantidad de ${service.title}`);
-        const increase = document.createElement('button');
-        increase.type = 'button';
-        increase.dataset.quantityStep = '1';
-        increase.dataset.quantityTarget = item.id;
-        increase.textContent = '+';
-        increase.setAttribute('aria-label', `Aumentar cantidad de ${service.title}`);
-        stepper.append(decrease, input, increase);
-        quantity.append(text, stepper);
+        quantity.append(text, createQuantityStepper(item, false));
         row.append(quantity);
-        updateQuantityControls(input);
       }
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'inquiry-remove';
       remove.dataset.removeService = item.id;
-      remove.textContent = '×';
+      remove.append(createIcon('close'));
       remove.setAttribute('aria-label', `Quitar ${service.title} de la consulta`);
       row.append(remove);
       return row;
@@ -355,7 +461,7 @@
       remove.type = 'button';
       remove.className = 'inquiry-remove';
       remove.dataset.removeReference = value;
-      remove.textContent = 'Quitar';
+      remove.append(createIcon('close'));
       remove.setAttribute('aria-label', `Quitar referencia ${value}`);
       row.append(title, remove);
       return row;
@@ -364,6 +470,7 @@
     referenceList.hidden = !references.length;
     updateButtons();
     updateAdaptiveFields();
+    validateFields();
     updatePreview();
     updateSelectionLayout();
   }
@@ -386,7 +493,7 @@
     }
     renderItems();
     persist();
-    if (removed) showUndo(removed, `${services.get(id).title}: servicio retirado.`);
+    if (removed) showUndo(removed, `Servicio retirado · ${services.get(id).title}`);
     document.dispatchEvent(new CustomEvent('servicechanged', {detail: {id, selected: !selected || forceAdd}}));
     if (selectionStatus) {
       const action = selected && !forceAdd ? 'quitado de' : 'añadido a';
@@ -447,7 +554,12 @@
     const target = record.type === 'service' ? itemList.querySelector(`[data-remove-service="${record.item.id}"]`) : referenceList.querySelectorAll('[data-remove-reference]')[record.index];
     const heading = document.querySelector('#selection-title');
     heading?.setAttribute('tabindex', '-1');
-    const candidates = inquiryDialog.open ? [target, heading] : serviceDialog.open ? [document.querySelector('#service-dialog-add')] : [document.querySelector(`[data-add-service="${record.item?.id || ''}"]`), document.querySelector('.header-contact[data-open-inquiry]')];
+    const card = services.get(record.item?.id)?.card;
+    const candidates = inquiryDialog.open ? [target, heading] : serviceDialog.open ? [document.querySelector('#service-dialog-add')] : [
+      card?.querySelector('.service-quantity button:enabled'),
+      card?.querySelector('[data-add-service]'),
+      document.querySelector('.header-contact[data-open-inquiry]'),
+    ];
     const focusTarget = candidates.find((element) => element?.getClientRects().length && getComputedStyle(element).visibility !== 'hidden');
     focusTarget?.focus({preventScroll: true});
   });
@@ -489,10 +601,10 @@
     }
     dialog.showModal();
     dialog.scrollTop = 0;
-    const content = dialog.querySelector('.inquiry-content');
+    const content = dialog.querySelector('.inquiry-content, .service-dialog-content');
     if (content) content.scrollTop = 0;
     if (dialog === inquiryDialog) {
-      selectionExpanded = Array.from(itemList.querySelectorAll('input')).some((input) => !input.validity.valid);
+      selectionExpanded = shouldExpandSelection();
       updateSelectionLayout();
     }
     updateDialogState();
@@ -525,6 +637,7 @@
     }
     add.dataset.addService = id;
     updateButtons();
+    serviceDialog.dispatchEvent(new CustomEvent('serviceopen', {detail: {id}}));
     openDialog(serviceDialog, opener);
   }
 
@@ -533,6 +646,13 @@
     const end = fields.fecha_fin?.value;
     if (fields.fecha_fin) fields.fecha_fin.min = start || '';
     fields.fecha_fin?.setCustomValidity(start && end && end < start ? 'La fecha de fin debe ser igual o posterior a la fecha de inicio.' : '');
+    const installation = fields.instalacion_fecha;
+    if (installation) {
+      const lastDay = selectedCategories().has('alquilar') && !installation.disabled ? end : '';
+      installation.max = lastDay || '';
+      installation.setCustomValidity(lastDay && installation.value > lastDay
+        ? 'La instalación debe ser el último día de uso o antes.' : '');
+    }
     fields.nombre?.setCustomValidity(fields.nombre.value.trim() ? '' : 'Escribe tu nombre para preparar la consulta.');
   }
 
@@ -565,6 +685,7 @@
     const target = event.target.closest('[data-filter], [data-filter-link], [data-service-details], [data-add-service], [data-open-inquiry], [data-project-request], [data-close-dialog], [data-browse-services], [data-service-case-link]');
     if (!target) return;
     if (target.hasAttribute('data-service-case-link')) {
+      dialogOpeners.delete(serviceDialog);
       target.closest('dialog')?.close();
       updateDialogState();
       return;
@@ -580,6 +701,7 @@
       openServiceDetails(target.dataset.serviceDetails, target);
     } else if (target.hasAttribute('data-add-service')) {
       changeService(target.dataset.addService);
+      if (target.hidden) target.closest('.service-card')?.querySelector('[data-quantity-step="1"]')?.focus({preventScroll: true});
     } else if (target.hasAttribute('data-project-request')) {
       const reference = target.dataset.projectRequest;
       const related = referenceServices.get(reference) || ['interaccion'];
@@ -597,11 +719,15 @@
       target.closest('dialog')?.close();
       updateDialogState();
     } else if (target.hasAttribute('data-browse-services')) {
+      const project = dialogOpeners.get(inquiryDialog)?.dataset.projectRequest;
+      const firstRelated = referenceServices.get(project)?.[0];
+      if (firstRelated) applyFilter(services.get(firstRelated).category);
+      dialogOpeners.delete(inquiryDialog);
       inquiryDialog.close();
       updateDialogState();
-      applyFilter('alquilar');
       window.location.hash = 'servicios';
       document.querySelector('#servicios')?.scrollIntoView({block: 'start'});
+      document.querySelector('[data-filter][aria-pressed="true"]')?.focus({preventScroll: true});
     }
   });
 
@@ -609,36 +735,19 @@
     const quantity = input.valueAsNumber;
     const valid = Number.isInteger(quantity) && quantity >= 1 && quantity <= 999;
     input.setCustomValidity(valid ? '' : 'Introduce una cantidad entera entre 1 y 999.');
-    for (const button of input.closest('.quantity-stepper').querySelectorAll('[data-quantity-step]')) {
-      const nextQuantity = quantity + Number(button.dataset.quantityStep);
-      button.disabled = !valid || nextQuantity < 1 || nextQuantity > 999;
+    const stepper = input.parentElement;
+    const onCard = stepper.classList.contains('service-quantity');
+    const decrease = stepper.querySelector('[data-quantity-step="-1"]');
+    decrease.disabled = !valid || (!onCard && quantity === 1);
+    stepper.querySelector('[data-quantity-step="1"]').disabled = !valid || quantity === 999;
+    if (onCard) {
+      const title = services.get(input.dataset.quantityService).title;
+      decrease.setAttribute('aria-label', quantity === 1 ? `Quitar ${title} de mi consulta` : `Reducir cantidad de ${title}`);
     }
     return valid;
   }
 
-  itemList.addEventListener('input', (event) => {
-    const input = event.target;
-    if (!(input instanceof HTMLInputElement) || !input.dataset.quantityService) return;
-    if (!updateQuantityControls(input)) return;
-    const item = state.items.find((current) => current.id === input.dataset.quantityService);
-    if (!item) return;
-    item.quantity = input.valueAsNumber;
-    updatePreview();
-    persist();
-  });
-
   itemList.addEventListener('click', (event) => {
-    const step = event.target.closest('[data-quantity-step]');
-    if (step) {
-      const input = step.closest('.quantity-stepper')?.querySelector('input[data-quantity-service]');
-      if (!input || input.dataset.quantityService !== step.dataset.quantityTarget || !updateQuantityControls(input)) return;
-      const direction = Number(step.dataset.quantityStep);
-      const quantity = input.valueAsNumber + direction;
-      if (![-1, 1].includes(direction) || quantity < 1 || quantity > 999) return;
-      input.value = String(quantity);
-      input.dispatchEvent(new Event('input', {bubbles: true}));
-      return;
-    }
     const button = event.target.closest('[data-remove-service]');
     if (!button) return;
     const index = Array.from(itemList.children).indexOf(button.closest('li'));
@@ -672,7 +781,9 @@
     });
   }
 
-  function handleFieldChange() {
+  function handleFieldChange(event) {
+    // Quantity controls update both views and save their own changes.
+    if (event.target.matches('[data-quantity-service]')) return;
     readFields();
     updateAdaptiveFields();
     validateFields();
@@ -703,7 +814,6 @@
     if (fields[name]) fields[name].maxLength = fieldLimits[name];
   }
   readFields();
-  validateFields();
   renderItems();
   applyFilter(document.querySelector('[data-filter][aria-pressed="true"]')?.dataset.filter || 'alquilar');
   filterFromHash();
