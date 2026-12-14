@@ -9,12 +9,13 @@
   <link rel="icon" href="img/logo.png" type="image/png">
   <link rel="preload" href="img/fonts/sora-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="img/fonts/exo-2-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="img/hero/equipos-hero-transparente.png" as="image" fetchpriority="high">
+  <link rel="preload" href="img/hero/equipos-movil.webp" media="(max-width: 767px)" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="img/hero/equipos-hero-transparente.png" media="(min-width: 768px)" as="image" fetchpriority="high">
   <link rel="stylesheet" href="css/redesign.css?v=consulta-2026">
   <link rel="stylesheet" href="css/consultas.css?v=consulta-2026">
   <link rel="stylesheet" href="css/proyectos.css?v=portfolio-2026">
   <link rel="stylesheet" href="css/experiencia.css?v=catalogo-editorial-2026">
-  <link rel="stylesheet" href="css/catalogo.css?v=editorial-2026">
+  <link rel="stylesheet" href="css/catalogo.css?v=movil-20261214">
   <link rel="stylesheet" href="css/consulta.css?v=consulta-adaptativa-2026">
   <link rel="stylesheet" href="css/landing.css?v=sora-dm-2026">
   <link rel="stylesheet" href="css/casos.css?v=casos-unificados-2026">
@@ -22,24 +23,24 @@
   <link rel="stylesheet" href="css/tarjetas-movil.css?v=escenas-4">
   <link rel="stylesheet" href="css/galerias.css?v=estudio-3">
   <link rel="stylesheet" href="css/conexiones.css?v=interacciones-2026">
-  <link rel="stylesheet" href="css/lightbox.css?v=estudio-6">
+  <link rel="stylesheet" href="css/lightbox.css?v=movil-20261214">
   <link rel="stylesheet" href="css/escaparate.css?v=scroll-escenas-20261124">
   <link rel="stylesheet" href="css/vendor/animate.min.css?v=4.1.1">
   <link rel="stylesheet" href="css/hero-alunova.css?v=hero-claro-20261128">
   <link rel="stylesheet" href="css/clientes-carousel.css?v=estudio-6">
-  <link rel="stylesheet" href="css/servicios-ux.css?v=20261214">
-  <link rel="stylesheet" href="css/estudio.css?v=8">
-  <link rel="stylesheet" href="css/estudio-proyectos.css?v=7">
-  <link rel="stylesheet" href="css/estudio-dialogos.css?v=4">
+  <link rel="stylesheet" href="css/servicios-ux.css?v=movil-20261214">
+  <link rel="stylesheet" href="css/estudio.css?v=movil-20261214">
+  <link rel="stylesheet" href="css/estudio-proyectos.css?v=movil-20261214">
+  <link rel="stylesheet" href="css/estudio-dialogos.css?v=movil-20261214">
   <script src="js/mobile-menu.js?v=3" defer></script>
   <script src="js/clientes-carousel.js?v=estudio-6" defer></script>
-  <script src="js/main.js?v=estudio-8" defer></script>
+  <script src="js/main.js?v=movil-20261214" defer></script>
   <script src="js/proyectos.js?v=estudio-6" defer></script>
-  <script src="js/catalogo.js?v=editorial-2026" defer></script>
+  <script src="js/catalogo.js?v=movil-20261214" defer></script>
   <script src="js/ambiente.js?v=hero-claro-20261128" defer></script>
   <script src="js/tarjetas-movil.js?v=escenas-4" defer></script>
   <script src="js/experiencia.js?v=estudio-6" defer></script>
-  <script src="js/lightbox.js?v=estudio-7" defer></script>
+  <script src="js/lightbox.js?v=movil-20261214" defer></script>
   <script src="js/hero-motion.js?v=estudio-6" defer></script>
   <script type="module" src="js/totem-viewer.js?v=20261210"></script>
 </head>
@@ -54,10 +55,10 @@
       </a>
       <nav id="menu-principal" class="site-nav" aria-label="Navegación principal">
         <ul class="nav-list">
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#portafolio">Proyectos</a></li>
-          <li><a href="#brochure">Catálogo</a></li>
-          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#servicios"><svg class="alunova-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#grid"/></svg>Servicios</a></li>
+          <li><a href="#portafolio"><svg class="alunova-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#interactive"/></svg>Proyectos</a></li>
+          <li><a href="#brochure"><svg class="alunova-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#document"/></svg>Catálogo</a></li>
+          <li><a href="#contacto"><svg class="alunova-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#chat"/></svg>Contacto</a></li>
         </ul>
       </nav>
       <a class="button button-primary header-contact" href="#contacto" data-open-inquiry aria-haspopup="dialog"><span data-inquiry-label>Hablemos</span><svg class="alunova-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="img/icons/alunova.svg#arrow-up-right"/></svg><span class="inquiry-count" data-inquiry-count aria-hidden="true" hidden>0</span></a>
@@ -107,9 +108,10 @@
             <span class="signal-ring signal-secondary"></span>
           </div>
           <div class="hero-equipment-ground" aria-hidden="true"></div>
-          <figure class="hero-equipment">
+          <picture class="hero-equipment">
+            <source media="(max-width: 767px)" type="image/webp" srcset="img/hero/equipos-movil.webp">
             <img src="img/hero/equipos-hero-transparente.png" alt="Tótem táctil negro y pantalla LED vertical de ALUNOVA" width="1254" height="1254" fetchpriority="high" decoding="async">
-          </figure>
+          </picture>
         </div>
       </div>
       <nav class="hero-solutions" aria-label="Explorar soluciones de ALUNOVA">

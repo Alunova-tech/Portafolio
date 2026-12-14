@@ -51,13 +51,33 @@ body.image-lightbox-open { overflow: hidden; }
 .image-lightbox-stage:focus-visible { outline-offset: -4px; }
 @keyframes lightbox-loading { to { transform: rotate(360deg); } }
 @media (max-width: 599px) {
+  .image-lightbox {
+    --safe-bottom: max(.75rem, env(safe-area-inset-bottom));
+  }
   .image-lightbox { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
   .image-lightbox-header { gap: .5rem; padding: .65rem .75rem; padding-top: max(.65rem, env(safe-area-inset-top)); }
-  .image-lightbox-header h2 { font-size: .875rem; }
-  .image-lightbox-stage { padding: .75rem .5rem max(.75rem, env(safe-area-inset-bottom)); }
-  .image-lightbox-previous { left: .5rem; }
-  .image-lightbox-next { right: .5rem; }
-  .image-lightbox-nav { background: #21103fcc; }
+  .image-lightbox-header h2 { font-size: 1rem; text-wrap: balance; }
+  .image-lightbox-kind { font-size: .8125rem; }
+  .image-lightbox-position { white-space: nowrap; }
+  .image-lightbox-stage { padding: .6rem 0 var(--safe-bottom); }
+  .image-lightbox-nav { width: 3rem; height: 3rem; background: #312047; }
+}
+@media (max-width: 599px) and (orientation: portrait) {
+  .image-lightbox-stage:has(.image-lightbox-nav:not([hidden])) {
+    padding-bottom: calc(3.65rem + var(--safe-bottom));
+  }
+  .image-lightbox-nav { top: auto; bottom: var(--safe-bottom); transform: none; }
+  .image-lightbox-previous { left: auto; right: calc(50% + .65rem); }
+  .image-lightbox-next { right: auto; left: calc(50% + .65rem); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .image-lightbox { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+  .image-lightbox-header { gap: .75rem; padding: .3rem max(.8rem, env(safe-area-inset-right)) .3rem max(.8rem, env(safe-area-inset-left)); }
+  .image-lightbox-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem 1rem; }
+  .image-lightbox-kind { margin: 0; font-size: .8rem; }
+  .image-lightbox-stage { padding: .3rem calc(4rem + env(safe-area-inset-right)) max(.35rem, env(safe-area-inset-bottom)) calc(4rem + env(safe-area-inset-left)); }
+  .image-lightbox-previous { left: calc(.65rem + env(safe-area-inset-left)); }
+  .image-lightbox-next { right: calc(.65rem + env(safe-area-inset-right)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .image-lightbox-stage[aria-busy="true"]::after { animation: none; }

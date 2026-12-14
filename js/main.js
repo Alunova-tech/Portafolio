@@ -41,6 +41,8 @@
   const preview = document.querySelector('#inquiry-preview');
   const selectionBody = document.querySelector('#inquiry-selection-body');
   const selectionToggle = document.querySelector('#selection-toggle');
+  const selectionAction = document.createElement('span');
+  selectionToggle?.prepend(selectionAction);
   const selectionSummary = document.createElement('p');
   selectionSummary.className = 'selection-intro';
   selectionSummary.hidden = true;
@@ -79,6 +81,37 @@
   }
   window.addEventListener('scroll', scheduleBarUpdate, {passive: true});
   window.addEventListener('resize', scheduleBarUpdate);
+
+  // Mobile keyboards can reduce the visible area without changing 100dvh.
+  const viewport = window.visualViewport;
+  const inquiryContent = inquiryDialog.querySelector('.inquiry-content');
+  let viewportFrame = 0;
+  function fitInquiryToScreen() {
+    viewportFrame = 0;
+    if (!viewport || !inquiryDialog.open || !compactSelection.matches || viewport.scale !== 1) {
+      inquiryDialog.style.removeProperty('--visible-height');
+      inquiryDialog.style.removeProperty('--visible-top');
+      inquiryDialog.removeAttribute('data-short');
+      return;
+    }
+    inquiryDialog.style.setProperty('--visible-height', `${viewport.height}px`);
+    inquiryDialog.style.setProperty('--visible-top', `${viewport.offsetTop}px`);
+    inquiryDialog.toggleAttribute('data-short', viewport.height < 495);
+    const field = document.activeElement;
+    if (!inquiryContent?.contains(field) || !field.matches('input, textarea, select')) return;
+    const bounds = inquiryContent.getBoundingClientRect();
+    const rect = field.getBoundingClientRect();
+    if (rect.top < bounds.top + 8) inquiryContent.scrollTop += rect.top - bounds.top - 8;
+    else if (rect.bottom > bounds.bottom - 8 && rect.height + 16 <= bounds.height) {
+      inquiryContent.scrollTop += rect.bottom - bounds.bottom + 8;
+    }
+  }
+  function queueInquiryResize() {
+    if (inquiryDialog.open && !viewportFrame) viewportFrame = requestAnimationFrame(fitInquiryToScreen);
+  }
+  viewport?.addEventListener('resize', queueInquiryResize);
+  viewport?.addEventListener('scroll', queueInquiryResize);
+  inquiryDialog.addEventListener('close', fitInquiryToScreen);
 
   function setStatus(message) {
     if (status) status.textContent = message;
@@ -252,7 +285,7 @@
   }
 
   function shouldExpandSelection() {
-    return state.items.length <= 2 || dialogOpeners.get(inquiryDialog)?.hasAttribute('data-project-request') ||
+    return state.items.length <= 1 || dialogOpeners.get(inquiryDialog)?.hasAttribute('data-project-request') ||
       itemList.querySelector('input:invalid') !== null || selectionBody?.contains(document.activeElement);
   }
 
@@ -263,23 +296,37 @@
     selectionBody.hidden = !expanded;
     selectionSummary.hidden = expanded;
     if (!expanded) {
-      selectionSummary.textContent = state.items.map(({id, quantity}) => {
+      const summary = state.items.slice(0, 2).map(({id, quantity}) => {
         const service = services.get(id);
         return service.hasQuantity ? `${quantity} × ${service.title}` : service.title;
-      }).join(' · ');
+      });
+      if (state.items.length > 2) summary.push(`+${state.items.length - 2} más`);
+      if (state.references.length) summary.push(state.references.length === 1
+        ? '1 referencia' : `${state.references.length} referencias`);
+      selectionSummary.textContent = summary.join(' · ');
     }
     selectionToggle.hidden = !canCollapse;
+    selectionAction.textContent = expanded ? 'Listo' : 'Editar';
     selectionToggle.setAttribute('aria-expanded', String(expanded));
-    selectionToggle.setAttribute('aria-label', expanded ? 'Ocultar servicios seleccionados' : 'Mostrar servicios seleccionados');
+    selectionToggle.setAttribute('aria-label', expanded ? 'Listo, ocultar selección' : 'Editar servicios seleccionados');
   }
 
   selectionToggle?.addEventListener('click', () => {
+    if (selectionExpanded) {
+      const invalid = itemList.querySelector('input:invalid');
+      if (invalid) {
+        invalid.reportValidity();
+        return;
+      }
+    }
     selectionExpanded = !selectionExpanded;
     updateSelectionLayout();
   });
   compactSelection.addEventListener('change', () => {
     selectionExpanded = shouldExpandSelection();
     updateSelectionLayout();
+    if (serviceDialog.open) updateButtons();
+    queueInquiryResize();
   });
 
   function createIcon(name) {
@@ -382,7 +429,7 @@
           if (!selected) stepper?.remove();
         }
       }
-      const label = selected ? 'Quitar' : isCardAction ? 'Añadir' : 'Añadir a mi consulta';
+      const label = selected ? 'Quitar' : (isCardAction || compactSelection.matches) ? 'Añadir' : 'Añadir a mi consulta';
       if (isCardAction) button.textContent = label;
       else button.replaceChildren(createIcon(selected ? 'minus' : 'plus'), label);
       if (service) button.setAttribute('aria-label', `${selected ? 'Quitar' : 'Añadir'} ${service.title} ${selected ? 'de' : 'a'} mi consulta`);
@@ -606,6 +653,7 @@
     if (dialog === inquiryDialog) {
       selectionExpanded = shouldExpandSelection();
       updateSelectionLayout();
+      fitInquiryToScreen();
     }
     updateDialogState();
   }
@@ -696,7 +744,12 @@
     }
     event.preventDefault();
     if (target.hasAttribute('data-filter')) {
+      const grid = document.querySelector('#service-grid');
+      const rail = target.closest('.service-filters');
+      const returnToStart = mobileHeader.matches && grid && rail &&
+        grid.getBoundingClientRect().top < rail.getBoundingClientRect().bottom;
       applyFilter(target.dataset.filter);
+      if (returnToStart) grid.scrollIntoView({block: 'start', behavior: 'instant'});
     } else if (target.hasAttribute('data-service-details')) {
       openServiceDetails(target.dataset.serviceDetails, target);
     } else if (target.hasAttribute('data-add-service')) {

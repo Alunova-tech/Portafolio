@@ -274,6 +274,96 @@
     venta: [eventDisplays, laptop],
   };
 
+  // Las fichas y las tarjetas móviles comparten el orden de las imágenes.
+  // El desplazamiento nativo permite pasar de foto sin bloquear el scroll vertical.
+  const compactServices = window.matchMedia('(max-width: 767px)');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function enableSwipe(cover, group) {
+    const figure = cover.closest('.service-figure');
+    if (!figure || group.images.length < 2) return;
+    const caption = figure.querySelector('figcaption');
+    const track = document.createElement('div');
+    track.className = 'service-strip';
+    track.setAttribute('role', 'group');
+    track.setAttribute('aria-label', 'Galería de ' + group.title);
+    const controls = document.createElement('div');
+    controls.className = 'service-positions';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', 'Elegir imagen de ' + group.title);
+    cover.before(track);
+    const slides = group.images.map((source, index) => {
+      const slide = index === 0 ? cover : document.createElement('img');
+      if (index > 0) {
+        slide.alt = source.alt;
+        slide.decoding = 'async';
+        slide.className = 'service-extra-photo';
+      }
+      track.append(slide);
+      if (index > 0) attachImage(slide, group, index);
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Imagen ' + (index + 1) + ' de ' + group.images.length + '. ' + source.alt);
+      dot.addEventListener('click', () => goTo(index));
+      controls.append(dot);
+      return slide;
+    });
+    figure.append(controls);
+
+    function loadSlide(index) {
+      const slide = slides[index];
+      if (slide && !slide.hasAttribute('src')) slide.src = group.images[index].src;
+    }
+    function select(index) {
+      group.previewIndex = index;
+      if (caption) caption.textContent = group.images[index].label || '';
+      slides.forEach((slide, i) => {
+        slide.tabIndex = i === index ? 0 : -1;
+        slide.setAttribute('aria-hidden', String(i !== index));
+        controls.children[i].setAttribute('aria-pressed', String(i === index));
+      });
+    }
+    function goTo(index) {
+      loadSlide(index);
+      track.scrollTo({left: index * track.clientWidth, behavior: reduceMotion.matches ? 'instant' : 'smooth'});
+    }
+    function loadNeighbors() {
+      loadSlide(group.previewIndex - 1);
+      loadSlide(group.previewIndex + 1);
+    }
+
+    select(0);
+    track.addEventListener('pointerdown', loadNeighbors, {passive: true});
+    track.addEventListener('scroll', () => {
+      if (!track.clientWidth) return;
+      const index = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+      if (index !== group.previewIndex) {
+        const focused = track.contains(document.activeElement);
+        loadSlide(index);
+        select(index);
+        if (focused) slides[index].focus({preventScroll: true});
+      }
+      loadNeighbors();
+    }, {passive: true});
+    track.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const targets = {ArrowLeft: group.previewIndex - 1, ArrowRight: group.previewIndex + 1, Home: 0, End: slides.length - 1};
+      if (!(event.key in targets)) return;
+      event.preventDefault();
+      goTo((targets[event.key] + slides.length) % slides.length);
+    });
+    return () => {
+      const focused = track.contains(document.activeElement) || controls.contains(document.activeElement);
+      track.replaceWith(cover);
+      controls.remove();
+      cover.tabIndex = 0;
+      cover.removeAttribute('aria-hidden');
+      group.previewIndex = 0;
+      if (caption) caption.textContent = group.images[0].label || '';
+      if (focused) cover.focus({preventScroll: true});
+    };
+  }
+
   const serviceGroups = new Map();
   for (const card of document.querySelectorAll('.service-card[data-service-id]')) {
     const cover = card.querySelector('img.service-media');
@@ -295,6 +385,16 @@
     const group = {title: name, images};
     serviceGroups.set(id, group);
     attachImage(cover, group);
+    let removeSwipe;
+    function syncCard() {
+      if (compactServices.matches) removeSwipe ??= enableSwipe(cover, group);
+      else {
+        removeSwipe?.();
+        removeSwipe = null;
+      }
+    }
+    compactServices.addEventListener('change', syncCard);
+    syncCard();
   }
 
   const thumbnails = serviceDialog?.querySelector('#service-thumbnails');
@@ -344,7 +444,7 @@
       if (serviceKind) serviceKind.hidden = true;
       return;
     }
-    selectServiceImage(0);
+    selectServiceImage(group.previewIndex ?? 0);
     attachImage(serviceImage, detailGroup);
   });
 })();

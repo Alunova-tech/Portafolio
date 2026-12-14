@@ -53,18 +53,65 @@ body.catalog-reader-open { overflow: hidden; }
 @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
   .catalog-cover:hover { transform: rotate(-2deg) translateY(-4px); }
 }
-@media (max-width: 767px) {
-  .catalog-reader { inset: 50% .5rem auto; width: calc(100% - 1rem); height: auto; max-height: calc(100dvh - 1rem); margin: 0; transform: translateY(-50%); border-radius: .75rem; }
-  .catalog-reader-header { padding: .85rem 1rem; }
-  .catalog-reader-header h2 { font-size: 1.125rem; }
-  .catalog-page-viewport { display: block; flex: initial; max-height: calc(100dvh - 16rem); padding: .6rem; }
-  .catalog-page-viewport > img { width: 100%; max-height: none; }
-  .catalog-reader-footer { justify-content: center; padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom)); gap: .5rem; }
-  .catalog-reader-pagination { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); gap: .35rem; }
-  .catalog-reader-position { grid-column: 1 / -1; width: 100%; text-align: center; margin: 0; }
-  .catalog-reader-tools { width: 100%; justify-content: space-between; }
-  .catalog-reader-footer button { padding-inline: .4rem; }
-  .catalog-reader-footer select { padding-left: .5rem; }
+@media (max-width: 767px), (pointer: coarse) and (max-height: 540px) and (max-width: 960px) {
+  .catalog-reader {
+    width: 100%;
+    max-height: 100dvh;
+    height: auto;
+    border: 0;
+    border-radius: 1rem;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+  .catalog-reader-header { padding: .55rem .85rem; gap: .55rem; }
+  .catalog-reader-header h2 { font-size: 1.1rem; }
+  .catalog-page-viewport { min-height: 0; padding: .45rem 0; }
+  .catalog-page-viewport:not(.is-zoomed) {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    touch-action: pan-y pinch-zoom;
+  }
+  .catalog-page-viewport:not(.is-zoomed) > img { width: 100%; object-fit: contain; }
+  .catalog-reader-footer {
+    justify-content: center;
+    padding: .65rem .8rem calc(.55rem + env(safe-area-inset-bottom));
+    gap: .3rem;
+  }
+  .catalog-reader-pagination {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+    gap: .35rem;
+  }
+  .catalog-reader-footer select { width: 100%; font-size: 1rem; padding-left: .6rem; }
+  .catalog-reader-position { grid-column: 1 / -1; white-space: normal; text-align: center; margin: 0; }
+  .catalog-reader-tools { width: 100%; justify-content: space-between; gap: .35rem; }
+  .catalog-reader-footer button, .catalog-reader-tools a { padding-inline: .45rem; }
+}
+/* In landscape, let the page use all the vertical space between the two toolbars. */
+@media (orientation: landscape) and (max-width: 767px), (orientation: landscape) and (pointer: coarse) and (max-height: 540px) and (max-width: 960px) {
+  .catalog-reader { height: 100dvh; border-radius: 0; padding-top: env(safe-area-inset-top); }
+  .catalog-reader-header { padding-block: .2rem; }
+  .catalog-page-viewport { padding: .25rem 0; }
+  .catalog-page-viewport:not(.is-zoomed) > img { width: auto; height: 100%; }
+  .catalog-reader-footer {
+    justify-content: space-between;
+    gap: .35rem;
+    padding: .25rem .5rem calc(.25rem + env(safe-area-inset-bottom));
+  }
+  .catalog-reader-pagination { width: auto; flex: 1 1 13.5rem; max-width: 19rem; }
+  .catalog-reader-position {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .catalog-page-viewport.is-failed + .catalog-reader-footer .catalog-reader-position {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  .catalog-reader-tools { width: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .catalog-cover { transition: none; }

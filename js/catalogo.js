@@ -13,8 +13,11 @@
   const pageCount = 11;
   let currentPage = 1;
   let opener = null;
+  const mobile = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 540px) and (max-width: 960px)');
+  let swipe = null;
 
   function setZoom(enlarged) {
+    swipe = null;
     viewport.classList.toggle('is-zoomed', enlarged);
     zoom.setAttribute('aria-pressed', String(enlarged));
     zoom.textContent = enlarged ? 'Ajustar' : 'Ampliar';
@@ -27,6 +30,7 @@
 
   function renderPage() {
     setZoom(false);
+    viewport.classList.remove('is-failed');
     viewport.setAttribute('aria-busy', 'true');
     image.alt = `Página ${currentPage} de ${pageCount} del catálogo audiovisual de ALUNOVA`;
     image.src = `img/catalogo/pagina-${String(currentPage).padStart(2, '0')}.webp`;
@@ -98,6 +102,25 @@
   pageSelect.addEventListener('change', () => changePage(Number(pageSelect.value)));
   zoom.addEventListener('click', () => setZoom(!viewport.classList.contains('is-zoomed')));
 
+  // Use one finger to turn a page, leaving zoomed images free to pan in both directions.
+  viewport.addEventListener('touchstart', (event) => {
+    swipe = mobile.matches && event.touches.length === 1 && !viewport.classList.contains('is-zoomed')
+      ? event.touches[0] : null;
+  }, {passive: true});
+  viewport.addEventListener('touchcancel', () => { swipe = null; }, {passive: true});
+  viewport.addEventListener('touchend', (event) => {
+    const start = swipe;
+    swipe = null;
+    if (!start || event.touches.length || !mobile.matches || viewport.classList.contains('is-zoomed')) return;
+    const end = event.changedTouches[0];
+    if (!end || end.identifier !== start.identifier) return;
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    if (Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      changePage(currentPage + (dx < 0 ? 1 : -1));
+    }
+  }, {passive: true});
+
   viewport.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const pages = {ArrowLeft: currentPage - 1, ArrowRight: currentPage + 1, Home: 1, End: pageCount};
@@ -109,6 +132,7 @@
   image.addEventListener('load', () => viewport.removeAttribute('aria-busy'));
   image.addEventListener('error', () => {
     viewport.removeAttribute('aria-busy');
+    viewport.classList.add('is-failed');
     position.textContent = `No se pudo cargar la página ${currentPage}. Prueba otra página o abre el PDF.`;
   });
 

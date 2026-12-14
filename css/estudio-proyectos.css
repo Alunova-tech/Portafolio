@@ -463,40 +463,64 @@
   #portafolio .case-grid .case-copy { justify-content: center; }
 }
 @media (max-width: 599px) {
-  #portafolio { padding-block: 2.75rem; }
-  #portafolio .projects-intro { margin-bottom: 1.25rem; }
-  #portafolio .case-index.has-compact-project-cards { display: none; }
+  #portafolio { padding-block: 2.4rem; }
+  #portafolio .projects-intro { margin-bottom: 1rem; }
+  #portafolio .case-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .45rem;
+    padding: 0;
+    margin-bottom: 1.1rem;
+    border: 0;
+  }
+  #portafolio .case-index a {
+    justify-content: center;
+    padding: .45rem .4rem;
+    border-radius: .72rem;
+    color: var(--studio-violet);
+    background: #eee8fa;
+    font-size: .88rem;
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+  }
+  #portafolio .case-index a:is(:active, :focus-visible) { background: #e3d6f9; }
   #portafolio .mobile-project-card,
   #portafolio #mallasa.mobile-project-card {
     display: block;
-    margin: 0 0 2rem;
-    padding: 0 0 1.65rem;
-    border: 0;
-    border-bottom: 1px solid var(--studio-rule);
-    border-radius: 0;
-    background: transparent;
+    margin: 0 0 1rem;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--studio-rule);
+    border-radius: 1.2rem;
+    background: #fff;
     color: var(--studio-ink);
-    box-shadow: none;
+    box-shadow: 0 8px 22px -14px #42207435;
     animation: none;
   }
-  #portafolio .case-grid { gap: 2rem; }
+  #portafolio .mobile-project-card.is-expanded,
+  #portafolio #mallasa.mobile-project-card.is-expanded { border-color: #ba9cde; }
+  #portafolio .case-grid { gap: 1rem; }
   #portafolio .case-grid .mobile-project-card { margin: 0; }
   #portafolio .mobile-project-card > .case-gallery,
   #portafolio .mobile-project-card > .case-identity,
-  #portafolio .mobile-project-card > .installation-photo { display: block; width: 100%; min-height: 0; margin: 0; border-radius: .85rem; }
+  #portafolio .mobile-project-card > .installation-photo { display: block; width: 100%; min-height: 0; margin: 0; border-radius: 0; }
   #portafolio .mobile-project-card > .installation-photo { height: auto; padding: 0; }
   #portafolio .mobile-project-card > .installation-photo img { width: 100%; height: auto; max-height: none; }
-  #portafolio .mobile-project-card > .case-gallery .case-screen { height: clamp(21rem, 100vw, 28rem); padding: 1.5rem 1.25rem 4.2rem; }
-  #portafolio #mallasa.mobile-project-card > .case-gallery .case-screen { height: clamp(22rem, 106vw, 30rem); }
-  #portafolio #alunova-play.mobile-project-card > .case-gallery .case-screen { height: clamp(19rem, 86vw, 26rem); }
-  #portafolio .mobile-project-card > .case-identity .case-identity-image { height: clamp(16rem, 70vw, 23rem); padding: 1.5rem; }
+  #portafolio .mobile-project-card > .case-gallery .case-screen {
+    height: clamp(17rem, 86vw, 24rem);
+    height: clamp(17rem, min(86vw, 48svh), 24rem);
+    padding: .95rem 1rem 3.95rem;
+  }
+  #portafolio .mobile-project-card .case-gallery-dots { bottom: .55rem; }
+  #portafolio .mobile-project-card > .case-identity .case-identity-image { height: clamp(12rem, 56vw, 18rem); aspect-ratio: auto; padding: 1rem; }
   #portafolio .mobile-project-card > .case-identity .case-identity-image img { max-width: 86%; max-height: 80%; }
   #portafolio .mobile-project-toggle {
-    grid-template-columns: minmax(0, 1fr) 2.25rem;
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr) 2.75rem;
+    gap: .65rem;
     min-height: 5rem;
-    padding: 1.15rem 0 .55rem;
-    border-radius: .25rem;
+    padding: .9rem 1rem;
+    border-radius: 0;
     background: transparent;
     color: var(--studio-ink);
   }
@@ -504,27 +528,70 @@
   #portafolio .mobile-project-toggle:active { background: #ece0fa; }
   #portafolio .mobile-project-toggle:focus-visible { outline-color: var(--studio-violet); }
   #portafolio #mallasa .mobile-project-toggle:focus-visible { outline-color: var(--studio-violet); }
+  #portafolio .mobile-project-summary { gap: .25rem; }
   #portafolio .mobile-project-context { color: var(--studio-muted); font-size: .875rem; }
-  #portafolio .mobile-project-title { color: var(--studio-ink); font-size: 1.2rem; font-weight: 650; line-height: 1.35; }
-  #portafolio .mobile-project-indicator { display: grid; width: 2.25rem; height: 2.25rem; border: 1px solid #cdb4e6; border-radius: 50%; color: var(--studio-violet); font-size: 1.35rem; line-height: 1; }
+  #portafolio .mobile-project-title { color: var(--studio-ink); font-size: 1.15rem; font-weight: 630; line-height: 1.26; text-wrap: balance; }
+  #portafolio .mobile-project-indicator { display: grid; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #f1eafa; color: var(--studio-violet); font-size: 1.45rem; line-height: 1; }
   #portafolio .mobile-project-indicator { transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
   #portafolio .is-expanded .mobile-project-indicator { border-color: var(--studio-violet); background: var(--studio-violet); color: #fff; }
   #portafolio .mobile-project-card.is-expanded > .mobile-project-heading { border-bottom: 0; }
   #portafolio .mobile-project-body .case-copy,
-  #portafolio .mobile-project-body .installation-copy { padding: .4rem 0 0; gap: .9rem; }
+  #portafolio .mobile-project-body .installation-copy { padding: 0 1rem 1rem; gap: .9rem; }
+  #portafolio .installation-copy > p:not(.eyebrow),
+  #portafolio .case-intro { font-size: 1rem; line-height: 1.5; max-width: none; }
   #portafolio .mobile-project-body .case-copy > .case-context,
   #portafolio .mobile-project-body .installation-copy > .eyebrow { display: none; }
-  #portafolio .case-actions { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+  #portafolio .case-actions { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; margin: 0; gap: .55rem; }
   #portafolio .case-actions .button { width: 100%; min-height: 2.9rem; }
   #como-trabajamos,
-  #brochure { padding-block: 2.75rem; }
-  #brochure .catalog-art { padding: 2rem 1rem; }
-  #brochure .catalog-art-caption { inset-inline: 1rem; }
-  #brochure .catalog-editorial-actions { align-items: stretch; }
-  #brochure .catalog-editorial-actions .button { flex: 1; }
-  #contacto { padding-block: 3rem; }
-  #contacto h2 { font-size: clamp(2.3rem, 10vw, 3.1rem); }
+  #brochure { padding-block: 2.4rem; }
+  #como-trabajamos .process-layout { gap: 1rem; }
+  #como-trabajamos .process-steps li { padding-block: .95rem; }
+  #como-trabajamos .process-steps li:last-child { padding-bottom: 0; }
+  #como-trabajamos .process-steps h3 { margin: 0 0 .25rem; }
+  #como-trabajamos .process-steps p { line-height: 1.5; }
+  #brochure .catalog-layout {
+    gap: 0;
+    border: 1px solid var(--studio-rule);
+    border-radius: 1.2rem;
+    background: #fff;
+    box-shadow: 0 8px 22px -14px #42207435;
+    overflow: hidden;
+  }
+  #brochure .catalog-art { padding: 1.55rem 1rem; border: 0; border-radius: 0; }
+  #brochure .catalog-editorial-copy { padding: 1.1rem 1rem 1rem; }
+  #brochure .catalog-editorial-copy h2 { font-size: clamp(1.45rem, 6vw, 1.8rem); letter-spacing: -.04em; }
+  #brochure .catalog-editorial-copy > p:not(.eyebrow) { margin-top: .6rem; line-height: 1.45; }
+  #brochure .catalog-editorial-actions { display: grid; grid-template-columns: 1.12fr 1fr; align-items: stretch; gap: .55rem; margin-top: 1rem; }
+  #brochure .catalog-editorial-actions .button,
+  #brochure .catalog-download {
+    justify-content: center;
+    min-height: 2.85rem;
+    padding: .55rem .25rem;
+    gap: .3rem;
+    font-size: .89rem;
+    line-height: 1.3;
+    text-align: center;
+    border-radius: .7rem;
+    text-decoration: none;
+  }
+  #brochure .catalog-download { background: #f1eafa; }
+  #brochure .catalog-editorial-actions svg { width: 1.05rem; height: 1.05rem; }
+  #contacto { padding-block: 2.2rem 1.5rem; }
+  #contacto .contact-grid { gap: 1.25rem; }
+  #contacto h2 { font-size: clamp(2.1rem, 9vw, 2.85rem); text-wrap: balance; }
+  #contacto .contact-copy > p:not(.eyebrow) { margin-top: .8rem; line-height: 1.5; }
+  #contacto .contact-copy .actions { margin-top: 1rem; }
   #contacto .contact-copy .button { width: 100%; }
+  #contacto .contact-channels { border-top: 0; padding: 0; }
+  #contacto .contact-channels h3 { margin-bottom: .25rem; }
+  #contacto .contact-channels a { min-height: 3rem; padding-block: .6rem; }
+  #contacto .contact-channels svg { color: var(--studio-lime); }
+  #contacto .contact-channels p { margin-top: .85rem; }
+  .site-footer .footer-inner { gap: .55rem; }
+}
+@media (max-width: 359px) {
+  #brochure .catalog-editorial-actions { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 960px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   #brochure .catalog-cover { transform: perspective(1000px) rotateX(var(--cover-tilt-x, 0deg)) rotateY(var(--cover-tilt-y, 0deg)) rotate(-2deg); transition: transform 240ms cubic-bezier(.16, 1, .3, 1), box-shadow 240ms ease; }
